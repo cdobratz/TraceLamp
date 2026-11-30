@@ -18,7 +18,7 @@ expression: findings
     "detector": "ast",
     "file": "calls.go",
     "line": 9,
-    "rule_id": "recon/shell-execution",
+    "rule_id": "tracelamp/shell-execution",
     "severity": "high",
     "snippet": "exec.Command(\"az\", \"account\", \"show\").Run()",
     "title": "Shell or code execution call"
@@ -28,7 +28,7 @@ expression: findings
     "detector": "ast",
     "file": "calls.go",
     "line": 10,
-    "rule_id": "recon/shell-execution",
+    "rule_id": "tracelamp/shell-execution",
     "severity": "high",
     "snippet": "exec.CommandContext(ctx, \"aws\", \"configure\", \"export-credentials\").Run()",
     "title": "Shell or code execution call"

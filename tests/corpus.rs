@@ -12,7 +12,7 @@ fn scan(root: &Path, extra: &[&str]) -> std::process::Output {
         .arg("json")
         .args(extra)
         .output()
-        .expect("run recon")
+        .expect("run tracelamp")
 }
 
 fn parse_scan(output: &std::process::Output) -> Value {
@@ -71,7 +71,7 @@ fn project(root: &Path, value: &Value) -> Vec<Value> {
 
 fn shell_is_clean(findings: &[Value]) {
     for finding in findings {
-        if finding["rule_id"] != "recon/shell-execution" {
+        if finding["rule_id"] != "tracelamp/shell-execution" {
             continue;
         }
         let snippet = finding["snippet"].as_str().unwrap_or("");
@@ -112,7 +112,7 @@ fn language_fixtures_match_snapshots() {
         assert!(
             findings
                 .iter()
-                .any(|f| f["rule_id"] == "recon/shell-execution" && f["detector"] == "ast"),
+                .any(|f| f["rule_id"] == "tracelamp/shell-execution" && f["detector"] == "ast"),
             "{lang} missing an AST shell call: {findings:?}"
         );
         shell_is_clean(&findings);
@@ -185,7 +185,7 @@ fn suppression_fixture_matches_snapshot() {
     let findings = project(&dir, &parse_scan(&output));
     let shells: Vec<&Value> = findings
         .iter()
-        .filter(|f| f["rule_id"] == "recon/shell-execution")
+        .filter(|f| f["rule_id"] == "tracelamp/shell-execution")
         .collect();
     assert_eq!(shells.len(), 3, "{findings:?}");
     assert!(shells
@@ -199,7 +199,7 @@ fn suppression_fixture_matches_snapshot() {
         .any(|f| f["file"] == "previous.go" && f["snippet"].as_str().unwrap().contains("aws")));
     assert!(!findings
         .iter()
-        .any(|f| f["file"] == "hash_comment.py" && f["rule_id"] == "recon/shell-execution"));
+        .any(|f| f["file"] == "hash_comment.py" && f["rule_id"] == "tracelamp/shell-execution"));
     insta::assert_json_snapshot!(findings);
 }
 
@@ -223,7 +223,7 @@ fn baseline_reports_only_new_findings() {
     let doc: Value = serde_json::from_str(&std::fs::read_to_string(&baseline).unwrap()).unwrap();
     assert_eq!(doc["version"], 1);
     assert!(doc["fingerprints"].as_array().unwrap().iter().any(|entry| {
-        entry["path"] == "main.go" && entry["rule_id"] == "recon/shell-execution"
+        entry["path"] == "main.go" && entry["rule_id"] == "tracelamp/shell-execution"
     }));
     insta::assert_json_snapshot!("baseline_file", doc);
 
@@ -283,7 +283,7 @@ fn cli_ignore_and_large_binary_files() {
     let findings = project(dir.path(), &parse_scan(&ignored));
     assert!(findings
         .iter()
-        .any(|f| f["file"] == "kept.go" && f["rule_id"] == "recon/shell-execution"));
+        .any(|f| f["file"] == "kept.go" && f["rule_id"] == "tracelamp/shell-execution"));
     assert!(findings.iter().all(|f| f["file"] != "skip.go"));
 
     let big_dir = tempfile::tempdir().unwrap();

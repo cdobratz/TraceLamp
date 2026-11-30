@@ -10,19 +10,19 @@ pub struct Rule {
     pub remediation: &'static str,
 }
 
-pub const SHELL_EXECUTION: &str = "recon/shell-execution";
-pub const MCP_UNPINNED_PACKAGE: &str = "recon/mcp-unpinned-package";
-pub const MCP_REMOTE_CVE: &str = "recon/mcp-remote-cve-2025-6514";
-pub const MCP_SECRET_IN_ENV: &str = "recon/mcp-secret-in-env";
-pub const MCP_FILESYSTEM_ROOT: &str = "recon/mcp-filesystem-root";
-pub const MCP_SHELL_WITHOUT_APPROVAL: &str = "recon/mcp-shell-without-approval";
-pub const AGENT_CLOUD_SPEND: &str = "recon/agent-cloud-spend";
+pub const SHELL_EXECUTION: &str = "tracelamp/shell-execution";
+pub const MCP_UNPINNED_PACKAGE: &str = "tracelamp/mcp-unpinned-package";
+pub const MCP_REMOTE_CVE: &str = "tracelamp/mcp-remote-cve-2025-6514";
+pub const MCP_SECRET_IN_ENV: &str = "tracelamp/mcp-secret-in-env";
+pub const MCP_FILESYSTEM_ROOT: &str = "tracelamp/mcp-filesystem-root";
+pub const MCP_SHELL_WITHOUT_APPROVAL: &str = "tracelamp/mcp-shell-without-approval";
+pub const AGENT_CLOUD_SPEND: &str = "tracelamp/agent-cloud-spend";
 
 const OWASP_ASI: &str =
     "https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/";
-const AZGUARD_GUARD: &str = "https://github.com/cdobratz/AzGuard#agent-guard";
 
-pub const AZGUARD_REMEDIATION: &str = "Use least-privilege cloud roles and run `azguard guard` before billable commands. See https://github.com/cdobratz/AzGuard#agent-guard";
+pub const CLOUD_SPEND_REMEDIATION: &str =
+    "Use least-privilege cloud roles before the agent can run billable commands.";
 
 pub fn catalog() -> &'static [Rule] {
     &RULES
@@ -100,7 +100,7 @@ const RULES: [Rule; 7] = [
         help: "This agent or MCP server can create cloud resources or spend cloud money. It has cloud credentials, a cloud CLI or IaC apply command, a cloud write tool, or a Stripe live secret key.",
         severity: "high",
         asi: &["ASI02"],
-        help_uri: AZGUARD_GUARD,
-        remediation: AZGUARD_REMEDIATION,
+        help_uri: OWASP_ASI,
+        remediation: CLOUD_SPEND_REMEDIATION,
     },
 ];

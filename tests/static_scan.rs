@@ -82,7 +82,7 @@ fn assert_static(args: &[&str]) {
         network.join("\n")
     );
     for exec in &execs {
-        let allowed = exec.contains(bin) || exec.contains("/tracelamp") || exec.contains("/recon");
+        let allowed = exec.contains(bin) || exec.contains("/tracelamp");
         assert!(
             allowed,
             "scan spawned a process:\n{exec}\nfull trace:\n{text}"

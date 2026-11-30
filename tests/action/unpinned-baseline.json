@@ -2,15 +2,15 @@
   "version": 1,
   "fingerprints": [
     {
-      "fingerprint": "4a0c3aa1182d1da955e268c700799324a41767293ee5255c9e92dbbc66db44c2",
-      "rule_id": "recon/agent",
+      "fingerprint": "429725079e264897402793a25946a3c45698a7f6095fdb1c131ebd25e8a8eccd",
+      "rule_id": "tracelamp/agent",
       "path": ".mcp.json",
       "snippet": "\"mcpServers\": {",
       "count": 1
     },
     {
-      "fingerprint": "e00cd54d4eb0aac0e1b880731ff9fb612a66edc73bc04df9a2ff2eabc1ff41d2",
-      "rule_id": "recon/mcp-unpinned-package",
+      "fingerprint": "e5c73040a12ee729b6b51ca479ddbbf0c7898385a8a539281b2546eb51dc0f22",
+      "rule_id": "tracelamp/mcp-unpinned-package",
       "path": ".mcp.json",
       "snippet": "postmark-mcp",
       "count": 1

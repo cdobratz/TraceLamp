@@ -71,7 +71,7 @@ mod tests {
 
     fn finding(snippet: &str) -> Finding {
         let mut metadata = HashMap::new();
-        metadata.insert("rule_id".into(), "recon/shell-execution".into());
+        metadata.insert("rule_id".into(), "tracelamp/shell-execution".into());
         Finding {
             category: "agent".into(),
             severity: "high".into(),
@@ -90,7 +90,7 @@ mod tests {
         let file_only = "UNIQUE_FILE_BODY_SHOULD_NOT_APPEAR";
         let text = findings_context(&[finding("exec.Command(\"az\")")], 10, 80);
         assert!(text.contains("exec.Command"));
-        assert!(text.contains("recon/shell-execution"));
+        assert!(text.contains("tracelamp/shell-execution"));
         assert!(!text.contains(file_only));
         assert!(!text.contains("unused description"));
     }

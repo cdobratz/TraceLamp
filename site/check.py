@@ -23,12 +23,11 @@ REQUIRED_TEXT = (
     "SARIF",
     "Apache",
     "Poietes LLC",
-    "recon",
     "OPENAI_API_KEY",
     "ANTHROPIC_API_KEY",
     "OLLAMA_HOST",
-    "recon/shell-execution",
-    "recon/agent-cloud-spend",
+    "tracelamp/shell-execution",
+    "tracelamp/agent-cloud-spend",
     "https://github.com/cdobratz/TraceLamp/releases/tag/v0.1.0",
 )
 FORBIDDEN = (

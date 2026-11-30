@@ -54,7 +54,7 @@ async fn serve_lists_and_calls_tools() {
     let explained = call(
         client.peer(),
         "explain_finding",
-        serde_json::json!({"rule_id": "recon/shell-execution"}),
+        serde_json::json!({"rule_id": "tracelamp/shell-execution"}),
     )
     .await;
     assert!(explained.contains("db.Exec"), "{explained}");
@@ -65,7 +65,7 @@ async fn serve_lists_and_calls_tools() {
         serde_json::json!({"path": repo.path().to_str().unwrap()}),
     )
     .await;
-    assert!(scanned.contains("recon/shell-execution"), "{scanned}");
+    assert!(scanned.contains("tracelamp/shell-execution"), "{scanned}");
     assert!(scanned.contains("Warp"), "{scanned}");
     assert!(!scanned.contains(token), "{scanned}");
     assert!(scanned.contains("mcp-header"), "{scanned}");
@@ -76,7 +76,7 @@ async fn serve_lists_and_calls_tools() {
         serde_json::json!({"path": repo.path().to_str().unwrap(), "severity": "high"}),
     )
     .await;
-    assert!(listed.contains("recon/shell-execution"), "{listed}");
+    assert!(listed.contains("tracelamp/shell-execution"), "{listed}");
     assert!(!listed.contains(token), "{listed}");
 
     let inventory = call(

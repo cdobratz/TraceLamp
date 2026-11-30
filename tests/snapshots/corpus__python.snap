@@ -8,7 +8,7 @@ expression: findings
     "detector": "regex",
     "file": "calls.py",
     "line": 1,
-    "rule_id": "recon/shell-execution",
+    "rule_id": "tracelamp/shell-execution",
     "severity": "high",
     "snippet": "import subprocess",
     "title": "Shell or code execution call"
@@ -28,7 +28,7 @@ expression: findings
     "detector": "ast",
     "file": "calls.py",
     "line": 6,
-    "rule_id": "recon/shell-execution",
+    "rule_id": "tracelamp/shell-execution",
     "severity": "high",
     "snippet": "subprocess.run([\"ls\"])",
     "title": "Shell or code execution call"
@@ -38,7 +38,7 @@ expression: findings
     "detector": "ast",
     "file": "calls.py",
     "line": 7,
-    "rule_id": "recon/shell-execution",
+    "rule_id": "tracelamp/shell-execution",
     "severity": "high",
     "snippet": "os.system(\"ls\")",
     "title": "Shell or code execution call"

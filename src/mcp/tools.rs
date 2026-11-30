@@ -122,10 +122,10 @@ mod tests {
         let lows = list_findings(&config, path, Some("low")).await.unwrap();
         assert_eq!(lows["finding_count"].as_u64().unwrap(), 0);
 
-        let explained = explain_finding("recon/shell-execution");
+        let explained = explain_finding("tracelamp/shell-execution");
         assert_eq!(explained["severity"], "high");
         assert!(explained["help"].as_str().unwrap().contains("db.Exec"));
-        assert_eq!(explain_finding("recon/missing")["known"], false);
+        assert_eq!(explain_finding("tracelamp/missing")["known"], false);
 
         let inventory = agent_inventory(&config, path).await.unwrap();
         assert!(inventory["mermaid"].as_str().unwrap().contains("flowchart"));

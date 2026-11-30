@@ -18,7 +18,7 @@ expression: findings
     "detector": "ast",
     "file": "main.go",
     "line": 7,
-    "rule_id": "recon/shell-execution",
+    "rule_id": "tracelamp/shell-execution",
     "severity": "high",
     "snippet": "exec.Command(\"aws\").Run()",
     "title": "Shell or code execution call"

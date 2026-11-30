@@ -84,7 +84,7 @@ pub fn fingerprint_for(finding: &Finding, root: &Path) -> (String, String, Strin
         .metadata
         .get("rule_id")
         .cloned()
-        .unwrap_or_else(|| format!("recon/{}", finding.category));
+        .unwrap_or_else(|| format!("tracelamp/{}", finding.category));
     let path = relative_path(root, &finding.file);
     let snippet = normalize_snippet(&finding.snippet);
     let fingerprint = digest(&rule_id, &path, &snippet);
@@ -146,7 +146,7 @@ mod tests {
 
     fn finding(line: usize, snippet: &str) -> Finding {
         let mut metadata = HashMap::new();
-        metadata.insert("rule_id".into(), "recon/shell-execution".into());
+        metadata.insert("rule_id".into(), "tracelamp/shell-execution".into());
         Finding {
             category: "agent".into(),
             severity: "high".into(),

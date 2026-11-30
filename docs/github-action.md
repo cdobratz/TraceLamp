@@ -97,4 +97,4 @@ jobs:
 
 ## Fixture check in this repo
 
-[`.github/workflows/action.yml`](../.github/workflows/action.yml) calls `./action` on `tests/fixtures/mcp/unpinned`. The baseline in `tests/action/unpinned-baseline.json` was written by the `v0.1.0` release for that directory. The workflow's permissions are `contents: read` only. It does not upload SARIF.
+[`.github/workflows/action.yml`](../.github/workflows/action.yml) calls `./action` on `tests/fixtures/mcp/unpinned`. The baseline in `tests/action/unpinned-baseline.json` was written by the TraceLamp binary from this checkout for that directory. The workflow's permissions are `contents: read` only. It does not upload SARIF.

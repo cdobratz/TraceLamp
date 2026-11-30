@@ -2,61 +2,61 @@
   "files": {
     "shell/db_exec.go": [],
     "shell/exec_command.go": [
-      "recon/shell-execution",
-      "recon/shell-execution"
+      "tracelamp/shell-execution",
+      "tracelamp/shell-execution"
     ],
     "shell/python_subprocess.py": [
-      "recon/shell-execution",
-      "recon/shell-execution",
-      "recon/shell-execution"
+      "tracelamp/shell-execution",
+      "tracelamp/shell-execution",
+      "tracelamp/shell-execution"
     ],
     "shell/node_child.js": [
-      "recon/shell-execution",
-      "recon/shell-execution",
-      "recon/shell-execution"
+      "tracelamp/shell-execution",
+      "tracelamp/shell-execution",
+      "tracelamp/shell-execution"
     ],
     "mcp/unpinned/.mcp.json": [
-      "recon/mcp-unpinned-package"
+      "tracelamp/mcp-unpinned-package"
     ],
     "mcp/pinned/.mcp.json": [],
     "mcp/uvx-unpinned/mcp.json": [
-      "recon/mcp-unpinned-package"
+      "tracelamp/mcp-unpinned-package"
     ],
     "mcp/uvx-pinned/mcp.json": [],
     "mcp/mcp-remote-vuln/.mcp.json": [
-      "recon/mcp-remote-cve-2025-6514"
+      "tracelamp/mcp-remote-cve-2025-6514"
     ],
     "mcp/mcp-remote-safe/.mcp.json": [],
     "mcp/mcp-remote-low/.mcp.json": [],
     "mcp/mcp-remote-floor/.mcp.json": [
-      "recon/mcp-remote-cve-2025-6514"
+      "tracelamp/mcp-remote-cve-2025-6514"
     ],
     "mcp/secret-env/.cursor/mcp.json": [
-      "recon/mcp-secret-in-env"
+      "tracelamp/mcp-secret-in-env"
     ],
     "mcp/secret-ref/.vscode/mcp.json": [],
     "mcp/fs-root/mcp.json": [
-      "recon/mcp-filesystem-root"
+      "tracelamp/mcp-filesystem-root"
     ],
     "mcp/fs-home/.mcp.json": [
-      "recon/mcp-filesystem-root"
+      "tracelamp/mcp-filesystem-root"
     ],
     "mcp/fs-ok/.mcp.json": [],
     "mcp/shell-no-approval/.mcp.json": [
-      "recon/mcp-shell-without-approval"
+      "tracelamp/mcp-shell-without-approval"
     ],
     "mcp/shell-approved/.mcp.json": [],
     "cloud/claude-code/.mcp.json": [
-      "recon/agent-cloud-spend"
+      "tracelamp/agent-cloud-spend"
     ],
     "cloud/cursor/.cursor/mcp.json": [
-      "recon/agent-cloud-spend"
+      "tracelamp/agent-cloud-spend"
     ],
     "cloud/langchain/langchain_tools.json": [
-      "recon/agent-cloud-spend"
+      "tracelamp/agent-cloud-spend"
     ],
     "cloud/stripe/.mcp.json": [
-      "recon/agent-cloud-spend"
+      "tracelamp/agent-cloud-spend"
     ],
     "cloud/stripe-publishable/.mcp.json": [],
     "formats/generic/mcp.json": [],
@@ -65,49 +65,49 @@
     "formats/vscode/.vscode/mcp.json": [],
     "formats/claude-desktop/claude_desktop_config.json": [],
     "graph/chain/.mcp.json": [
-      "recon/mcp-filesystem-root",
-      "recon/mcp-secret-in-env"
+      "tracelamp/mcp-filesystem-root",
+      "tracelamp/mcp-secret-in-env"
     ],
     "python/calls.py": [
-      "recon/shell-execution",
-      "recon/shell-execution",
-      "recon/shell-execution"
+      "tracelamp/shell-execution",
+      "tracelamp/shell-execution",
+      "tracelamp/shell-execution"
     ],
     "javascript/calls.js": [
-      "recon/shell-execution",
-      "recon/shell-execution",
-      "recon/shell-execution"
+      "tracelamp/shell-execution",
+      "tracelamp/shell-execution",
+      "tracelamp/shell-execution"
     ],
     "typescript/calls.ts": [
-      "recon/shell-execution",
-      "recon/shell-execution",
-      "recon/shell-execution"
+      "tracelamp/shell-execution",
+      "tracelamp/shell-execution",
+      "tracelamp/shell-execution"
     ],
     "go/calls.go": [
-      "recon/shell-execution",
-      "recon/shell-execution"
+      "tracelamp/shell-execution",
+      "tracelamp/shell-execution"
     ],
     "rust/calls.rs": [
-      "recon/shell-execution",
-      "recon/shell-execution"
+      "tracelamp/shell-execution",
+      "tracelamp/shell-execution"
     ],
     "ignore/kept.py": [
-      "recon/shell-execution"
+      "tracelamp/shell-execution"
     ],
     "ignore/keep.gen.py": [
-      "recon/shell-execution"
+      "tracelamp/shell-execution"
     ],
     "ignore/skip.gen.py": [],
     "ignore/local_skip.py": [],
     "suppress/previous.py": [
-      "recon/shell-execution"
+      "tracelamp/shell-execution"
     ],
     "suppress/same_line.js": [
-      "recon/shell-execution"
+      "tracelamp/shell-execution"
     ],
     "suppress/hash_comment.py": [],
     "suppress/previous.go": [
-      "recon/shell-execution"
+      "tracelamp/shell-execution"
     ]
   }
 }

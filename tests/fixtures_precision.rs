@@ -6,13 +6,13 @@ use std::path::{Path, PathBuf};
 use std::process::Command;
 
 const RULES: &[&str] = &[
-    "recon/shell-execution",
-    "recon/mcp-unpinned-package",
-    "recon/mcp-remote-cve-2025-6514",
-    "recon/mcp-secret-in-env",
-    "recon/mcp-filesystem-root",
-    "recon/mcp-shell-without-approval",
-    "recon/agent-cloud-spend",
+    "tracelamp/shell-execution",
+    "tracelamp/mcp-unpinned-package",
+    "tracelamp/mcp-remote-cve-2025-6514",
+    "tracelamp/mcp-secret-in-env",
+    "tracelamp/mcp-filesystem-root",
+    "tracelamp/mcp-shell-without-approval",
+    "tracelamp/agent-cloud-spend",
 ];
 
 #[test]
@@ -88,20 +88,20 @@ fn fixture_rule_pack_precision_and_recall() {
     assert_eq!(fn_, 0);
 
     assert_pinned_npx_is_clean(&value, &root);
-    assert_cloud_fixtures_link_azguard(&value, &root);
+    assert_cloud_fixtures_flag_spend(&value, &root);
     assert_inventory_graph(&value);
 }
 
 fn assert_pinned_npx_is_clean(value: &Value, root: &Path) {
     let pinned = root.join("mcp/pinned/.mcp.json");
-    let hits: Vec<_> = rule_findings(value, &pinned, "recon/mcp-unpinned-package");
+    let hits: Vec<_> = rule_findings(value, &pinned, "tracelamp/mcp-unpinned-package");
     assert!(
         hits.is_empty(),
         "pinned npx package triggered unpinned: {hits:?}"
     );
 }
 
-fn assert_cloud_fixtures_link_azguard(value: &Value, root: &Path) {
+fn assert_cloud_fixtures_flag_spend(value: &Value, root: &Path) {
     for rel in [
         "cloud/claude-code/.mcp.json",
         "cloud/cursor/.cursor/mcp.json",
@@ -109,16 +109,12 @@ fn assert_cloud_fixtures_link_azguard(value: &Value, root: &Path) {
         "cloud/stripe/.mcp.json",
     ] {
         let path = root.join(rel);
-        let hits = rule_findings(value, &path, "recon/agent-cloud-spend");
+        let hits = rule_findings(value, &path, "tracelamp/agent-cloud-spend");
         assert_eq!(hits.len(), 1, "{rel} cloud findings: {hits:?}");
         let text = format!("{} {}", hits[0]["description"], hits[0]["metadata"]);
         assert!(
-            text.contains("azguard guard"),
-            "{rel} missing azguard guard remediation: {text}"
-        );
-        assert!(
-            text.contains("https://github.com/cdobratz/AzGuard#agent-guard"),
-            "{rel} missing AzGuard link: {text}"
+            text.contains("least-privilege"),
+            "{rel} missing cloud-spend remediation: {text}"
         );
     }
 }
@@ -201,7 +197,7 @@ fn scan_json(root: &Path) -> Value {
     let output = Command::new(env!("CARGO_BIN_EXE_tracelamp"))
         .args(["scan", root.to_str().unwrap(), "--format", "json"])
         .output()
-        .expect("run recon");
+        .expect("run tracelamp");
     assert!(
         output.status.success(),
         "scan failed: {}",

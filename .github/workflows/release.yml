@@ -82,4 +82,4 @@ jobs:
           version="${GITHUB_REF_NAME#v}"
           gh release create "$GITHUB_REF_NAME" dist/* \
             --title "TraceLamp $version" \
-            --notes "Binaries for TraceLamp ${version}. Each archive contains the tracelamp and recon commands, LICENSE, NOTICE, and README.md. recon is the compatibility command. SHA256SUMS lists the archive hashes. This release does not publish a crate."
+            --notes "Binaries for TraceLamp ${version}. Each archive contains the tracelamp command, LICENSE, NOTICE, and README.md. SHA256SUMS lists the archive hashes. This release does not publish a crate."

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Pack tracelamp and recon into one archive for a release target.
+"""Pack tracelamp into one archive for a release target.
 
 The archive name is tracelamp-<version>-<target>.tar.gz, or .zip on Windows.
-Both command names are included. LICENSE, NOTICE, and README.md ride along.
+LICENSE, NOTICE, and README.md ride along.
 """
 
 from __future__ import annotations
@@ -15,7 +15,7 @@ import tempfile
 import zipfile
 from pathlib import Path
 
-BINS = ("tracelamp", "recon")
+BINS = ("tracelamp",)
 DOCS = ("LICENSE", "NOTICE", "README.md")
 
 
@@ -86,7 +86,7 @@ def self_test() -> None:
         archive = package(root, "x86_64-unknown-linux-gnu", bin_dir, out, "9.9.9")
         with tarfile.open(archive, "r:gz") as packed:
             names = set(packed.getnames())
-        expected = {"tracelamp", "recon", *DOCS}
+        expected = {"tracelamp", *DOCS}
         if names != expected:
             raise SystemExit(f"tar contents {names} != {expected}")
         mode = packed_mode(archive, "tracelamp")

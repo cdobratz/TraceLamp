@@ -13,11 +13,6 @@ path = "src/lib.rs"
 name = "tracelamp"
 path = "src/main.rs"
 
-# Installed alongside `tracelamp` so existing scripts that call `recon` keep working.
-[[bin]]
-name = "recon"
-path = "src/bin/recon.rs"
-
 [dependencies]
 # CLI
 clap = { version = "4", features = ["derive"] }
@@ -31,8 +26,6 @@ serde_json = "1"
 toml = "0.8"
 
 # File traversal. The scanner walks with `ignore` so .gitignore applies.
-# walkdir stays for the AzGuard regression test.
-walkdir = "2"
 ignore = "=0.4.23"
 
 # Pattern matching
