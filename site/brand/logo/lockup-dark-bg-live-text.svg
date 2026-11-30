@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 370 64">
+<g>
+<path d="M43.5 32H56" stroke="#5e5d55" stroke-width="3"/>
+<path d="M8 32H19" stroke="#eceae3" stroke-width="5.5"/>
+<path d="M31.5 17.5L46 32L31.5 46.5L17 32Z" fill="none" stroke="#eceae3" stroke-width="5.5" stroke-linejoin="miter"/>
+<path d="M31.5 26.5L37 32L31.5 37.5L26 32Z" fill="#eceae3"/>
+</g>
+<text x="82" y="47" font-family="Syne, 'Avenir Next', 'Segoe UI', sans-serif" font-weight="700" font-size="46.15" letter-spacing="-0.04em" fill="#eceae3">TraceLamp</text>
+</svg>
