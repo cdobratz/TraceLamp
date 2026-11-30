@@ -49,7 +49,7 @@
         <h2>What a scan actually does</h2>
         <p>You pass a path. TraceLamp reads files under that path and applies in-process rules. MCP config files are parsed as text. The scanner does not start those servers to ask them for a tool list.</p>
         <p>Tree-sitter covers Python, JavaScript, TypeScript, Go, and Rust for functions, API endpoints, and the difference between a shell call and a database call. Other languages use a regex fallback. <code>exec.Command</code> is shell. <code>db.Exec</code> is not.</p>
-        <p>Hidden paths such as <code>.cursor/mcp.json</code> are still scanned. Default skips include <code>.git</code>, <code>node_modules</code>, <code>target</code>, <code>vendor</code>, <code>dist</code>, <code>build</code>, <code>__pycache__</code>, <code>.venv</code>, and <code>.go</code>. The walk also honors <code>.gitignore</code>, <code>.tracelampignore</code>, and <code>.reconignore</code>. Binary files and files larger than 1 MiB are skipped.</p>
+        <p>Hidden paths such as <code>.cursor/mcp.json</code> are still scanned. Default skips include <code>.git</code>, <code>node_modules</code>, <code>target</code>, <code>vendor</code>, <code>dist</code>, <code>build</code>, <code>__pycache__</code>, <code>.venv</code>, and <code>.go</code>. The walk also honors <code>.gitignore</code> and <code>.tracelampignore</code>. Binary files and files larger than 1 MiB are skipped.</p>
       </section>
 
       <section id="install">
@@ -63,18 +63,13 @@
           <li>macOS Apple Silicon: <code>tracelamp-0.1.0-aarch64-apple-darwin.tar.gz</code></li>
           <li>Windows x86_64: <code>tracelamp-0.1.0-x86_64-pc-windows-msvc.zip</code></li>
         </ul>
-        <p>Each archive contains <code>tracelamp</code> and <code>recon</code> (the same CLI), plus <code>LICENSE</code>, <code>NOTICE</code>, and <code>README.md</code>. On Windows the programs are <code>tracelamp.exe</code> and <code>recon.exe</code>.</p>
+        <p>Each archive contains <code>tracelamp</code>, plus <code>LICENSE</code>, <code>NOTICE</code>, and <code>README.md</code>. On Windows the program is <code>tracelamp.exe</code>.</p>
         <p>The crate is not on crates.io. The same tag can be built from source:</p>
         <pre><code>git clone https://github.com/cdobratz/TraceLamp.git
 cd TraceLamp
 git checkout v0.1.0
 cargo build --locked --release</code></pre>
-        <p>That produces two binaries:</p>
-        <ul>
-          <li><code>target/release/tracelamp</code></li>
-          <li><code>target/release/recon</code>, the same CLI under the old command name</li>
-        </ul>
-        <p>On Windows the file names end in <code>.exe</code>. HTTP uses rustls, so the build does not need OpenSSL.</p>
+        <p>That produces <code>target/release/tracelamp</code> (<code>tracelamp.exe</code> on Windows). HTTP uses rustls, so the build does not need OpenSSL.</p>
         <p>The release archives are built when the git tag matches the <code>version</code> in <code>Cargo.toml</code>. v0.1.0 is that tag.</p>
         <p class="note">Checks used in this repo: <code>cargo test --locked</code> (the static-scan tests need <code>strace</code>) and <code>cargo clippy --locked --all-targets -- -D warnings</code>.</p>
       </section>
@@ -142,8 +137,8 @@ tracelamp mcp connect http://127.0.0.1:3000/mcp</code></pre>
         <p class="kicker">05 Reports</p>
         <h2>JSON, SARIF, Mermaid, CycloneDX</h2>
         <p>JSON includes <code>inventory</code> (agent, MCP server or tool, data store, credential) and <code>inventory_mermaid</code>. <code>--format mermaid</code> prints only the diagram. <code>--format cyclonedx</code> prints a CycloneDX 1.6 document of that inventory. Credential values are omitted. The export does not fetch a schema and does not contact a registry.</p>
-        <p>SARIF output is 2.1.0. The tool driver name is <code>tracelamp</code>. <code>informationUri</code> is <code>https://tracelamp.dev</code>. Each built-in rule is listed under <code>tool.driver.rules</code> with help text and its OWASP Agentic ASI tags. Result <code>ruleId</code> values keep the <code>recon/</code> prefix so existing baselines and suppressions stay valid.</p>
-        <p>Suppress a finding with <code>tracelamp:ignore &lt;rule-id&gt;</code> on the same line or the previous line. <code>recon:ignore &lt;rule-id&gt;</code> still works. <code>//</code>, <code>#</code>, and <code>/* */</code> comments all work. Several rule ids can be separated by spaces or commas.</p>
+        <p>SARIF output is 2.1.0. The tool driver name is <code>tracelamp</code>. <code>informationUri</code> is <code>https://tracelamp.dev</code>. Each built-in rule is listed under <code>tool.driver.rules</code> with help text and its OWASP Agentic ASI tags. Result <code>ruleId</code> values use the <code>tracelamp/</code> prefix.</p>
+        <p>Suppress a finding with <code>tracelamp:ignore &lt;rule-id&gt;</code> on the same line or the previous line. <code>//</code>, <code>#</code>, and <code>/* */</code> comments all work. Several rule ids can be separated by spaces or commas.</p>
       </section>
 
       <section id="limits">
@@ -154,51 +149,51 @@ tracelamp mcp connect http://127.0.0.1:3000/mcp</code></pre>
           <li><code>--llm</code> is off unless you set it. It sends findings and short snippets, not whole files.</li>
           <li>The MCP HTTP listener is a local process with a host allowlist and no authentication. It is not a multi-user scan backend.</li>
           <li>Config, skills, and baseline files live on the local disk. There is no database.</li>
-          <li>TraceLamp defines no <code>RECON_</code> environment variables. Provider variables stay <code>OPENAI_API_KEY</code>, <code>ANTHROPIC_API_KEY</code>, and <code>OLLAMA_HOST</code>.</li>
+          <li>Provider variables stay <code>OPENAI_API_KEY</code>, <code>ANTHROPIC_API_KEY</code>, and <code>OLLAMA_HOST</code>. <code>TRACELAMP_SCAN_ROOT</code> is the approved directory for <code>tracelamp mcp serve</code> when <code>mcp.scan_root</code> is unset.</li>
         </ul>
       </section>
 
       <section id="docs">
         <p class="kicker">07 Docs</p>
-        <h2>Rules, config, aliases</h2>
-        <p>Rule ids are stable. They are the strings stored in baselines, SARIF, and inline suppressions.</p>
+        <h2>Rules and config</h2>
+        <p>Rule ids use the <code>tracelamp/</code> prefix. They are the strings stored in baselines, SARIF, and inline suppressions.</p>
         <table>
           <thead>
             <tr><th>Rule</th><th>ASI</th><th>What it flags</th></tr>
           </thead>
           <tbody>
             <tr>
-              <td><code>recon/shell-execution</code></td>
+              <td><code>tracelamp/shell-execution</code></td>
               <td>ASI05</td>
               <td>Real process spawns (<code>exec.Command</code>, <code>subprocess</code>, <code>os.system</code>, <code>child_process</code>). Not <code>db.Exec</code>.</td>
             </tr>
             <tr>
-              <td><code>recon/mcp-unpinned-package</code></td>
+              <td><code>tracelamp/mcp-unpinned-package</code></td>
               <td>ASI04</td>
               <td><code>npx</code> or <code>uvx</code> package with no exact version. <code>pkg@1.2.3</code> and <code>pkg==1.2.3</code> do not match.</td>
             </tr>
             <tr>
-              <td><code>recon/mcp-remote-cve-2025-6514</code></td>
+              <td><code>tracelamp/mcp-remote-cve-2025-6514</code></td>
               <td>ASI05</td>
               <td><code>mcp-remote</code> versions 0.0.5 through 0.1.15 (CVE-2025-6514).</td>
             </tr>
             <tr>
-              <td><code>recon/mcp-secret-in-env</code></td>
+              <td><code>tracelamp/mcp-secret-in-env</code></td>
               <td>ASI03</td>
               <td>Literal secret in an MCP <code>env</code> value. <code>${VAR}</code> references do not match.</td>
             </tr>
             <tr>
-              <td><code>recon/mcp-filesystem-root</code></td>
+              <td><code>tracelamp/mcp-filesystem-root</code></td>
               <td>ASI02</td>
               <td>Filesystem root set to <code>/</code> or <code>~</code>.</td>
             </tr>
             <tr>
-              <td><code>recon/mcp-shell-without-approval</code></td>
+              <td><code>tracelamp/mcp-shell-without-approval</code></td>
               <td>ASI02, ASI05</td>
               <td>Shell or exec tool with no approval flag.</td>
             </tr>
             <tr>
-              <td><code>recon/agent-cloud-spend</code></td>
+              <td><code>tracelamp/agent-cloud-spend</code></td>
               <td>ASI02</td>
               <td>Agent or MCP server with cloud credentials, a cloud CLI or IaC apply, a cloud write tool, or a Stripe live secret key.</td>
             </tr>
@@ -206,20 +201,8 @@ tracelamp mcp connect http://127.0.0.1:3000/mcp</code></pre>
         </table>
         <p>Configs read for the inventory: <code>mcp.json</code>, <code>.mcp.json</code>, <code>.cursor/mcp.json</code>, <code>.vscode/mcp.json</code>, <code>claude_desktop_config.json</code>, and LangChain tool lists.</p>
         <h2>Config file</h2>
-        <p><code>tracelamp config init</code> creates <code>~/.config/tracelamp/config.toml</code> when neither config file exists. If only <code>~/.config/recon/config.toml</code> exists, init and <code>config set</code> keep using that file. When both exist, the TraceLamp file wins.</p>
+        <p><code>tracelamp config init</code> creates <code>~/.config/tracelamp/config.toml</code> when that file does not already exist.</p>
         <p><code>config set</code> and <code>config get</code> accept <code>llm.provider</code>, <code>llm.model</code>, <code>llm.api_key</code>, <code>llm.base_url</code>, <code>llm.max_cost_usd</code>, <code>llm.max_findings</code>, <code>llm.max_snippet_chars</code>, <code>report.default_format</code>, and <code>report.min_severity</code>. The default provider is <code>ollama</code>. The default serve transport in the sample config is <code>stdio</code> on port 3000. The running command uses its own <code>--transport</code> and <code>--port</code> flags.</p>
-        <h2>Names that still work</h2>
-        <table>
-          <thead>
-            <tr><th>Current</th><th>Still accepted</th></tr>
-          </thead>
-          <tbody>
-            <tr><td><code>tracelamp</code></td><td><code>recon</code> command, installed as a second binary</td></tr>
-            <tr><td><code>~/.config/tracelamp/config.toml</code></td><td><code>~/.config/recon/config.toml</code> when the TraceLamp file is absent</td></tr>
-            <tr><td><code>.tracelampignore</code></td><td><code>.reconignore</code></td></tr>
-            <tr><td><code>tracelamp:ignore</code></td><td><code>recon:ignore</code></td></tr>
-          </tbody>
-        </table>
         <p>Skills are copied into the directory in <code>skills.directory</code>, which defaults to <code>skills</code> relative to the working directory.</p>
       </section>
 

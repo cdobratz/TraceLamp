@@ -1,4 +1,4 @@
-//! Directory walk that honors `.gitignore`, `.tracelampignore`, and `.reconignore`.
+//! Directory walk that honors `.gitignore` and `.tracelampignore`.
 //!
 //! Default directories are always skipped. Hidden files such as `.mcp.json`
 //! and `.cursor/` are still visited. The walk only reads the filesystem.
@@ -32,7 +32,6 @@ pub fn list_files(root: &Path, extra_patterns: &[&str]) -> Result<Vec<PathBuf>> 
         .git_exclude(true)
         .require_git(false)
         .add_custom_ignore_filename(".tracelampignore")
-        .add_custom_ignore_filename(".reconignore")
         .filter_entry({
             let extra = Arc::clone(&extra);
             move |entry| {
@@ -110,7 +109,7 @@ mod tests {
         let root = dir.path();
         std::fs::write(root.join("kept.py"), "print(1)\n").unwrap();
         std::fs::write(root.join(".gitignore"), "generated.py\n").unwrap();
-        std::fs::write(root.join(".reconignore"), "local_skip.py\n").unwrap();
+        std::fs::write(root.join(".tracelampignore"), "local_skip.py\n").unwrap();
         std::fs::write(root.join("generated.py"), "print(2)\n").unwrap();
         std::fs::write(root.join("local_skip.py"), "print(3)\n").unwrap();
         std::fs::create_dir_all(root.join("node_modules/pkg")).unwrap();

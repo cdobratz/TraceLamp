@@ -1,2 +1,2 @@
 exec("ls");
-execSync("ls"); // recon:ignore recon/shell-execution
+execSync("ls"); // tracelamp:ignore tracelamp/shell-execution

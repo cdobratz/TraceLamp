@@ -40,7 +40,7 @@ struct ListParams {
 
 #[derive(Debug, Deserialize, JsonSchema)]
 struct ExplainParams {
-    /// Stable rule id, for example recon/shell-execution. The `recon/` prefix is unchanged.
+    /// Stable rule id, for example tracelamp/shell-execution.
     rule_id: String,
 }
 
@@ -143,14 +143,14 @@ pub async fn serve_on(
         .local_addr()
         .context("read MCP HTTP listen address")?;
     eprintln!("tracelamp mcp server (http) http://{addr}/mcp");
-    let recon = config.clone();
+    let server_config = config.clone();
     let http_config = StreamableHttpServerConfig::default()
         .with_cancellation_token(shutdown.clone())
         .with_allowed_hosts(["localhost", "127.0.0.1", "::1"]);
     let service = StreamableHttpService::new(
         move || {
             Ok(TraceLampMcp {
-                config: recon.clone(),
+                config: server_config.clone(),
             })
         },
         Arc::new(LocalSessionManager::default()),
@@ -216,7 +216,7 @@ mod tests {
             assert!(names.iter().any(|name| name == expected), "{names:?}");
         }
 
-        let arguments = serde_json::json!({"rule_id": "recon/shell-execution"});
+        let arguments = serde_json::json!({"rule_id": "tracelamp/shell-execution"});
         let result = client
             .call_tool(
                 CallToolRequestParams::new("explain_finding")

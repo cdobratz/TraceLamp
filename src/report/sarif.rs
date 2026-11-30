@@ -13,7 +13,7 @@ pub fn format_scan(results: &ScanResults) -> Result<String> {
                 .metadata
                 .get("rule_id")
                 .cloned()
-                .unwrap_or_else(|| format!("recon/{}", finding.category));
+                .unwrap_or_else(|| format!("tracelamp/{}", finding.category));
             let mut text = finding.description.clone();
             if let Some(remediation) = finding.metadata.get("remediation") {
                 if !text.contains(remediation) {
@@ -124,13 +124,13 @@ mod tests {
             .as_array()
             .unwrap();
         for id in [
-            "recon/mcp-unpinned-package",
-            "recon/mcp-remote-cve-2025-6514",
-            "recon/mcp-secret-in-env",
-            "recon/mcp-filesystem-root",
-            "recon/mcp-shell-without-approval",
-            "recon/agent-cloud-spend",
-            "recon/shell-execution",
+            "tracelamp/mcp-unpinned-package",
+            "tracelamp/mcp-remote-cve-2025-6514",
+            "tracelamp/mcp-secret-in-env",
+            "tracelamp/mcp-filesystem-root",
+            "tracelamp/mcp-shell-without-approval",
+            "tracelamp/agent-cloud-spend",
+            "tracelamp/shell-execution",
         ] {
             let rule = rules
                 .iter()
@@ -143,22 +143,22 @@ mod tests {
         }
         let cloud = rules
             .iter()
-            .find(|rule| rule["id"] == "recon/agent-cloud-spend")
+            .find(|rule| rule["id"] == "tracelamp/agent-cloud-spend")
             .unwrap();
         let help_uri = cloud["helpUri"].as_str().unwrap();
-        assert!(help_uri.contains("https://github.com/cdobratz/AzGuard"));
+        assert!(help_uri.contains("owasp-top-10-for-agentic-applications"));
         assert_eq!(cloud["properties"]["asi"][0], "ASI02");
         assert_eq!(
             rules
                 .iter()
-                .find(|rule| rule["id"] == "recon/mcp-unpinned-package")
+                .find(|rule| rule["id"] == "tracelamp/mcp-unpinned-package")
                 .unwrap()["properties"]["asi"][0],
             "ASI04"
         );
         assert_eq!(
             rules
                 .iter()
-                .find(|rule| rule["id"] == "recon/mcp-shell-without-approval")
+                .find(|rule| rule["id"] == "tracelamp/mcp-shell-without-approval")
                 .unwrap()["properties"]["asi"][1],
             "ASI05"
         );
@@ -167,10 +167,10 @@ mod tests {
     #[test]
     fn sarif_result_uses_rule_id_and_remediation() {
         let mut metadata = HashMap::new();
-        metadata.insert("rule_id".into(), "recon/agent-cloud-spend".into());
+        metadata.insert("rule_id".into(), "tracelamp/agent-cloud-spend".into());
         metadata.insert(
             "remediation".into(),
-            "See https://github.com/cdobratz/AzGuard#agent-guard".into(),
+            "Use least-privilege cloud roles before the agent can run billable commands.".into(),
         );
         let mut results = empty_results();
         results.findings.push(Finding {
@@ -187,9 +187,8 @@ mod tests {
         let text = format_scan(&results).unwrap();
         let sarif: serde_json::Value = serde_json::from_str(&text).unwrap();
         let result = &sarif["runs"][0]["results"][0];
-        assert_eq!(result["ruleId"], "recon/agent-cloud-spend");
+        assert_eq!(result["ruleId"], "tracelamp/agent-cloud-spend");
         let message = result["message"]["text"].as_str().unwrap();
-        assert!(message.contains("https://github.com/cdobratz/AzGuard#agent-guard"));
-        assert!(message.contains("azguard") || message.contains("AzGuard"));
+        assert!(message.contains("least-privilege cloud roles"));
     }
 }

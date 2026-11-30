@@ -8,7 +8,7 @@ expression: findings
     "detector": "regex",
     "file": "calls.ts",
     "line": 1,
-    "rule_id": "recon/shell-execution",
+    "rule_id": "tracelamp/shell-execution",
     "severity": "high",
     "snippet": "const { execSync } = require(\"child_process\");",
     "title": "Shell or code execution call"
@@ -18,7 +18,7 @@ expression: findings
     "detector": "ast",
     "file": "calls.ts",
     "line": 2,
-    "rule_id": "recon/shell-execution",
+    "rule_id": "tracelamp/shell-execution",
     "severity": "high",
     "snippet": "execSync(\"ls\");",
     "title": "Shell or code execution call"
@@ -28,7 +28,7 @@ expression: findings
     "detector": "ast",
     "file": "calls.ts",
     "line": 3,
-    "rule_id": "recon/shell-execution",
+    "rule_id": "tracelamp/shell-execution",
     "severity": "high",
     "snippet": "exec(\"ls\");",
     "title": "Shell or code execution call"

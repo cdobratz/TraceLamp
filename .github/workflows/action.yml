@@ -3,7 +3,9 @@ name: Action
 # Runs the composite action in this checkout against fixtures.
 # contents: read only. upload-sarif stays false, so this workflow
 # does not grant code scanning write access.
-# tests/action/unpinned-baseline.json was written by tracelamp 0.1.0
+# The job builds the current tree, packs a release archive, and serves
+# it so the action scans with this checkout instead of a published tag.
+# tests/action/unpinned-baseline.json was written by that same binary
 # for tests/fixtures/mcp/unpinned. It sits outside tests/fixtures so a
 # full fixture scan does not treat the baseline text as a new finding.
 
@@ -22,6 +24,21 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - name: Build and serve a local release archive
+        run: |
+          cargo build --locked --release
+          mkdir -p dist
+          python3 scripts/package_release.py \
+            --target x86_64-unknown-linux-gnu \
+            --version 0.1.0 \
+            --bin-dir target/release \
+            --out dist
+          (cd dist && sha256sum * > SHA256SUMS)
+          python3 -m http.server 8765 --directory dist --bind 127.0.0.1 &
+          echo "TRACELAMP_RELEASE_BASE=http://127.0.0.1:8765" >> "$GITHUB_ENV"
 
       - name: Checksum and fail-on self-test
         run: bash action/scan.sh --self-test
@@ -67,7 +84,7 @@ jobs:
           test "$FINDING_COUNT" = "2"
           test "$BLOCKING_COUNT" = "0"
           test "$SHOULD_FAIL" = "false"
-          python3 -c 'import json, os, sys; data = json.load(open(os.environ["SARIF"], encoding="utf-8")); rules = {item["ruleId"] for item in data["runs"][0]["results"]}; assert "recon/mcp-unpinned-package" in rules; uris = [item["locations"][0]["physicalLocation"]["artifactLocation"]["uri"] for item in data["runs"][0]["results"]]; bad = [uri for uri in uris if uri.startswith("/") or uri.startswith("./") or chr(92) in uri]; sys.exit(1 if bad else 0)'
+          python3 -c 'import json, os, sys; data = json.load(open(os.environ["SARIF"], encoding="utf-8")); rules = {item["ruleId"] for item in data["runs"][0]["results"]}; assert "tracelamp/mcp-unpinned-package" in rules; uris = [item["locations"][0]["physicalLocation"]["artifactLocation"]["uri"] for item in data["runs"][0]["results"]]; bad = [uri for uri in uris if uri.startswith("/") or uri.startswith("./") or chr(92) in uri]; sys.exit(1 if bad else 0)'
 
       - name: A new high finding fails the scan
         id: new-high

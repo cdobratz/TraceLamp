@@ -1,6 +1,6 @@
 use anyhow::{Context, Result};
 use serde::{Deserialize, Serialize};
-use std::path::{Path, PathBuf};
+use std::path::PathBuf;
 
 /// Top-level configuration for TraceLamp
 #[derive(Debug, Clone, Serialize, Deserialize, Default)]
@@ -256,32 +256,18 @@ impl TraceLampConfig {
         }
     }
 
-    /// Default config file path: `$CONFIG/tracelamp/config.toml`.
+    /// Config file path: `$CONFIG/tracelamp/config.toml`.
     pub fn default_config_path() -> PathBuf {
         config_home().join("tracelamp").join("config.toml")
     }
 
-    /// Previous config file path, still read when the TraceLamp file is absent.
-    pub fn legacy_config_path() -> PathBuf {
-        config_home().join("recon").join("config.toml")
-    }
-
-    /// Prefer the TraceLamp file. Use the Recon file only when it is the one that exists.
     pub fn active_config_path() -> PathBuf {
-        choose_config_path(&Self::default_config_path(), &Self::legacy_config_path())
+        Self::default_config_path()
     }
 }
 
 fn config_home() -> PathBuf {
     dirs::config_dir().unwrap_or_else(|| PathBuf::from("."))
-}
-
-fn choose_config_path(preferred: &Path, legacy: &Path) -> PathBuf {
-    if preferred.exists() || !legacy.exists() {
-        preferred.to_path_buf()
-    } else {
-        legacy.to_path_buf()
-    }
 }
 
 /// Set a config value by dot-separated key
@@ -376,18 +362,9 @@ mod tests {
     use super::*;
 
     #[test]
-    fn prefers_tracelamp_config_and_falls_back_to_recon() {
-        let dir = tempfile::tempdir().unwrap();
-        let preferred = dir.path().join("tracelamp").join("config.toml");
-        let legacy = dir.path().join("recon").join("config.toml");
-        assert_eq!(choose_config_path(&preferred, &legacy), preferred);
-
-        std::fs::create_dir_all(legacy.parent().unwrap()).unwrap();
-        std::fs::write(&legacy, "[scan]\n").unwrap();
-        assert_eq!(choose_config_path(&preferred, &legacy), legacy);
-
-        std::fs::create_dir_all(preferred.parent().unwrap()).unwrap();
-        std::fs::write(&preferred, "[scan]\n").unwrap();
-        assert_eq!(choose_config_path(&preferred, &legacy), preferred);
+    fn default_config_path_is_under_tracelamp() {
+        let path = TraceLampConfig::default_config_path();
+        let text = path.to_string_lossy().replace('\\', "/");
+        assert!(text.ends_with("tracelamp/config.toml"), "{text}");
     }
 }

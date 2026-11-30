@@ -1,8 +1,7 @@
 //! Inline `tracelamp:ignore <rule-id>` suppressions.
 //!
-//! `recon:ignore` is still recognized. The marker is recognized on the
-//! finding's line and on the previous line, including `//`, `#`, and `/* */`
-//! comments.
+//! The marker is recognized on the finding's line and on the previous line,
+//! including `//`, `#`, and `/* */` comments.
 
 use super::Finding;
 
@@ -32,7 +31,7 @@ fn line_suppresses(lines: &[&str], line: usize, rule_id: &str) -> bool {
     ignored_rules(same).contains(&rule_id) || ignored_rules(previous).contains(&rule_id)
 }
 
-const SUPPRESS_MARKERS: &[&str] = &["tracelamp:ignore", "recon:ignore"];
+const SUPPRESS_MARKERS: &[&str] = &["tracelamp:ignore"];
 
 fn ignored_rules(line: &str) -> Vec<&str> {
     let Some((index, marker_len)) = SUPPRESS_MARKERS
@@ -73,19 +72,19 @@ mod tests {
     #[test]
     fn same_line_and_previous_line_comments() {
         let source = "\
-# recon:ignore recon/shell-execution
+# tracelamp:ignore tracelamp/shell-execution
 os.system(\"ls\")
 exec(\"ls\")
-execSync(\"ls\"); // recon:ignore recon/shell-execution
-/* recon:ignore recon/shell-execution, recon/agent-cloud-spend */
+execSync(\"ls\"); // tracelamp:ignore tracelamp/shell-execution
+/* tracelamp:ignore tracelamp/shell-execution, tracelamp/agent-cloud-spend */
 exec.Command(\"az\")
 ";
         let findings = vec![
-            finding(2, "recon/shell-execution"),
-            finding(3, "recon/shell-execution"),
-            finding(4, "recon/shell-execution"),
-            finding(6, "recon/shell-execution"),
-            finding(6, "recon/agent-cloud-spend"),
+            finding(2, "tracelamp/shell-execution"),
+            finding(3, "tracelamp/shell-execution"),
+            finding(4, "tracelamp/shell-execution"),
+            finding(6, "tracelamp/shell-execution"),
+            finding(6, "tracelamp/agent-cloud-spend"),
         ];
         let kept = apply(findings, source);
         assert_eq!(kept.len(), 1);
@@ -95,13 +94,13 @@ exec.Command(\"az\")
     #[test]
     fn tracelamp_ignore_marker_suppresses_the_same_rules() {
         let source = "\
-# tracelamp:ignore recon/shell-execution
+# tracelamp:ignore tracelamp/shell-execution
 os.system(\"ls\")
 exec(\"ls\")
 ";
         let findings = vec![
-            finding(2, "recon/shell-execution"),
-            finding(3, "recon/shell-execution"),
+            finding(2, "tracelamp/shell-execution"),
+            finding(3, "tracelamp/shell-execution"),
         ];
         let kept = apply(findings, source);
         assert_eq!(kept.len(), 1);

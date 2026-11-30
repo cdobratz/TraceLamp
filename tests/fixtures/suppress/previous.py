@@ -1,4 +1,4 @@
 import os
-# recon:ignore recon/shell-execution
+# tracelamp:ignore tracelamp/shell-execution
 os.system("ls")
 os.system("whoami")

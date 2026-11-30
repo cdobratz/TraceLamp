@@ -1,12 +1,12 @@
 # Release binaries
 
-No archives are published yet. Until a tag exists, build from source:
+Published archives are on the [GitHub Releases](https://github.com/cdobratz/TraceLamp/releases) page. The current release is [v0.1.0](https://github.com/cdobratz/TraceLamp/releases/tag/v0.1.0). To build from source:
 
 ```sh
 cargo build --locked --release
 ```
 
-The binaries are `target/release/tracelamp` and `target/release/recon` (`tracelamp.exe` and `recon.exe` on Windows). `recon` is the compatibility command.
+The binary is `target/release/tracelamp` (`tracelamp.exe` on Windows).
 
 This project is not published to crates.io. Do not add a crate publish step.
 
@@ -30,8 +30,8 @@ Each job is a native build on a GitHub-hosted runner. Nothing is cross-compiled.
 | `macos-15` | `aarch64-apple-darwin` | `.tar.gz` |
 | `windows-2025` | `x86_64-pc-windows-msvc` | `.zip` |
 
-`scripts/package_release.py` puts both commands, `LICENSE`, `NOTICE`, and `README.md` at the root of the archive. Unix binaries are marked executable. The publish job writes `SHA256SUMS` for every archive and opens one GitHub Release titled `TraceLamp X.Y.Z`. If any target fails, the release is not created.
+`scripts/package_release.py` puts the `tracelamp` command, `LICENSE`, `NOTICE`, and `README.md` at the root of the archive. Unix binaries are marked executable. The publish job writes `SHA256SUMS` for every archive and opens one GitHub Release titled `TraceLamp X.Y.Z`. If any target fails, the release is not created.
 
 The composite action in `action/` downloads these archives and `SHA256SUMS`. Keep the names `tracelamp-<version>-<target>.tar.gz` (`.zip` on Windows) and the `sha256sum` line format (`<digest><two spaces><filename>`).
 
-The Linux x86_64 archive can be reproduced on a machine that already builds this repo. The other four targets run only in that workflow and were not executed while the workflow was added.
+The Linux x86_64 archive can be reproduced on a machine that already builds this repo. The other four targets run in the release workflow.

@@ -178,7 +178,7 @@ def self_test() -> None:
             "file": "a.py",
             "line": 2,
             "title": "unpinned",
-            "metadata": {"rule_id": "recon/mcp-unpinned-package"},
+            "metadata": {"rule_id": "tracelamp/mcp-unpinned-package"},
         },
         {"severity": "weird", "file": "a.py", "line": 3, "title": "unknown"},
     ]
@@ -195,7 +195,7 @@ def self_test() -> None:
                 "tool": {"driver": {"rules": [{"helpUri": "https://tracelamp.dev"}]}},
                 "results": [
                     {
-                        "ruleId": "recon/mcp-unpinned-package",
+                        "ruleId": "tracelamp/mcp-unpinned-package",
                         "locations": [
                             {
                                 "physicalLocation": {

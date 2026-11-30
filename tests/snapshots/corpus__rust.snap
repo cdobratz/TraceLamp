@@ -18,7 +18,7 @@ expression: findings
     "detector": "ast",
     "file": "calls.rs",
     "line": 2,
-    "rule_id": "recon/shell-execution",
+    "rule_id": "tracelamp/shell-execution",
     "severity": "high",
     "snippet": "std::process::Command::new(\"az\");",
     "title": "Shell or code execution call"
@@ -28,7 +28,7 @@ expression: findings
     "detector": "ast",
     "file": "calls.rs",
     "line": 3,
-    "rule_id": "recon/shell-execution",
+    "rule_id": "tracelamp/shell-execution",
     "severity": "high",
     "snippet": "Command::new(\"terraform\");",
     "title": "Shell or code execution call"

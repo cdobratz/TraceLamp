@@ -1330,7 +1330,7 @@ mod tests {
             "{}",
             finding.snippet
         );
-        assert!(finding.description.contains("azguard guard"));
+        assert!(finding.description.contains("least-privilege"));
         let server = &scanned.inventory.agents[0].servers[0];
         assert!(server
             .data_stores

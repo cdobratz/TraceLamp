@@ -371,9 +371,9 @@ if [ -n "$baseline" ] && grep -q EXIT2 "$baseline"; then
 fi
 if [ -n "$baseline" ] && grep -q EXIT1 "$baseline"; then
   if [ "$format" = sarif ]; then
-    printf '%s\n' "{\"version\":\"2.1.0\",\"runs\":[{\"results\":[{\"ruleId\":\"recon/mcp-unpinned-package\",\"level\":\"error\",\"locations\":[{\"physicalLocation\":{\"artifactLocation\":{\"uri\":\"${uri}\"},\"region\":{\"startLine\":5}}}]}]}]}"
+    printf '%s\n' "{\"version\":\"2.1.0\",\"runs\":[{\"results\":[{\"ruleId\":\"tracelamp/mcp-unpinned-package\",\"level\":\"error\",\"locations\":[{\"physicalLocation\":{\"artifactLocation\":{\"uri\":\"${uri}\"},\"region\":{\"startLine\":5}}}]}]}]}"
   else
-    printf '%s\n' "{\"findings\":[{\"severity\":\"high\",\"file\":\"${uri}\",\"line\":5,\"title\":\"Unpinned\",\"metadata\":{\"rule_id\":\"recon/mcp-unpinned-package\"}}]}"
+    printf '%s\n' "{\"findings\":[{\"severity\":\"high\",\"file\":\"${uri}\",\"line\":5,\"title\":\"Unpinned\",\"metadata\":{\"rule_id\":\"tracelamp/mcp-unpinned-package\"}}]}"
   fi
   echo "tracelamp: 1 new finding(s) are not in the baseline" >&2
   exit 1
@@ -387,10 +387,10 @@ if [ -n "$baseline" ]; then
   exit 0
 fi
 if [ "$format" = sarif ]; then
-  printf '%s\n' "{\"version\":\"2.1.0\",\"runs\":[{\"results\":[{\"ruleId\":\"recon/mcp-unpinned-package\",\"level\":\"error\",\"locations\":[{\"physicalLocation\":{\"artifactLocation\":{\"uri\":\"${uri}\"},\"region\":{\"startLine\":5}}}]}]}]}"
+  printf '%s\n' "{\"version\":\"2.1.0\",\"runs\":[{\"results\":[{\"ruleId\":\"tracelamp/mcp-unpinned-package\",\"level\":\"error\",\"locations\":[{\"physicalLocation\":{\"artifactLocation\":{\"uri\":\"${uri}\"},\"region\":{\"startLine\":5}}}]}]}]}"
   exit 0
 fi
-printf '%s\n' "{\"findings\":[{\"severity\":\"high\",\"file\":\"${uri}\",\"line\":5,\"title\":\"Unpinned\",\"metadata\":{\"rule_id\":\"recon/mcp-unpinned-package\"}},{\"severity\":\"info\",\"file\":\"${uri}\",\"line\":2,\"title\":\"MCP agent\"}]}"
+printf '%s\n' "{\"findings\":[{\"severity\":\"high\",\"file\":\"${uri}\",\"line\":5,\"title\":\"Unpinned\",\"metadata\":{\"rule_id\":\"tracelamp/mcp-unpinned-package\"}},{\"severity\":\"info\",\"file\":\"${uri}\",\"line\":2,\"title\":\"MCP agent\"}]}"
 exit 0
 EOF
   chmod +x "$dest/stage/tracelamp"

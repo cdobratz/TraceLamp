@@ -6,16 +6,16 @@ expression: doc
   "fingerprints": [
     {
       "count": 1,
-      "fingerprint": "3a48d582d25442a5b643db69104c693f2a5367f4bd0dd1f350614416a3869da9",
+      "fingerprint": "00d21cda2900a7026a03ab4b23c3b14a70aa67ed8b239a7535295cdc1114ba7e",
       "path": "main.go",
-      "rule_id": "recon/function",
+      "rule_id": "tracelamp/function",
       "snippet": "func main() {"
     },
     {
       "count": 1,
-      "fingerprint": "6ab351e193910ce13fe216871478688c49fee99565c6ba764b19a3ec91a2572d",
+      "fingerprint": "8d77d6c86544789ccf2ff3cb6a4dcd1fd8627d7dfab60b48f9d0bf4613d383f3",
       "path": "main.go",
-      "rule_id": "recon/shell-execution",
+      "rule_id": "tracelamp/shell-execution",
       "snippet": "exec.Command(\"az\").Run()"
     }
   ],

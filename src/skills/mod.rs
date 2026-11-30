@@ -280,7 +280,7 @@ description = "leftover TODO"
         std::fs::create_dir_all(&repo).unwrap();
         std::fs::write(
             repo.join("app.py"),
-            "# recon:ignore skill/todo\n# TODO: kept\n",
+            "# tracelamp:ignore skill/todo\n# TODO: kept\n",
         )
         .unwrap();
         let mut config = TraceLampConfig::default();
