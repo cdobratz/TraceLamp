@@ -1,0 +1,20 @@
+# TraceLamp
+
+> TraceLamp is a static, no-execute scanner for what AI agents and MCP servers can touch: tools, data stores, credentials, and cloud spend. v0.1.0 release binaries are available for Linux, macOS, and Windows.
+
+A scan reads files under a path. It does not spawn a process or open a network connection, and it does not start MCP servers to read their tool lists. Output formats include terminal, JSON, SARIF 2.1.0, Mermaid, and CycloneDX 1.6. The product site does not scan repositories. The optional HTTP MCP server binds 127.0.0.1. Licensed under the Apache License, Version 2.0.
+
+## Links
+
+- [Repository](https://github.com/cdobratz/TraceLamp): Source code for the scanner, the GitHub Action, and this site
+- [Releases](https://github.com/cdobratz/TraceLamp/releases): Published archives and SHA256SUMS
+- [v0.1.0](https://github.com/cdobratz/TraceLamp/releases/tag/v0.1.0): Current release
+- [Product site](https://tracelamp.dev/): Scanner, install, commands, local MCP, reports, and limits
+
+## Docs
+
+- [README](https://github.com/cdobratz/TraceLamp/blob/main/README.md): Install, commands, rules, and the local MCP server
+- [Release binaries](https://github.com/cdobratz/TraceLamp/blob/main/docs/release.md): Archive names and how a release is published
+- [GitHub Action](https://github.com/cdobratz/TraceLamp/blob/main/docs/github-action.md): Download a release archive and scan in CI
+- [Warp](https://github.com/cdobratz/TraceLamp/blob/main/docs/warp.md): Run TraceLamp over stdio in Warp
+- [Rules and config](https://tracelamp.dev/#docs): Built-in rule ids and the config file
