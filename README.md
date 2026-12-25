@@ -37,6 +37,73 @@ tracelamp report <path> --format sarif
 
 `tracelamp scan` and `tracelamp report` only read files under the path you pass. They do not spawn `npx`, `uvx`, shells, or any other process, and they do not connect to MCP server URLs, package registries, or LLM APIs. The check is `tests/static_scan.rs`.
 
+Sample terminal output from `tracelamp scan tests/fixtures/mcp`:
+
+```
+
+=== TraceLamp Scan Results ===
+Files scanned: 15
+Scan time: 36ms
+Findings: 25
+Agent/MCP inventory: 15 agent(s)
+
+HIGH (8):
+  !  tests/fixtures/mcp/shell-no-approval/.mcp.json:3 - Shell or exec tool without approval
+    npx -y @***REDACTED***@1.2.0
+  !  tests/fixtures/mcp/uvx-unpinned/mcp.json:5 - Unpinned npx or uvx package
+    mcp-server-git
+  !  tests/fixtures/mcp/mcp-remote-floor/.mcp.json:5 - Vulnerable mcp-remote version
+    mcp-remote@0.0.5
+  !  tests/fixtures/mcp/unpinned/.mcp.json:5 - Unpinned npx or uvx package
+    postmark-mcp
+  !  tests/fixtures/mcp/fs-root/mcp.json:5 - MCP filesystem root is / or ~
+    /
+  !  tests/fixtures/mcp/secret-env/.cursor/mcp.json:7 - Secret stored in MCP env
+    API_TOKEN=***REDACTED***
+  !  tests/fixtures/mcp/fs-home/.mcp.json:5 - MCP filesystem root is / or ~
+    ~
+  !  tests/fixtures/mcp/mcp-remote-vuln/.mcp.json:5 - Vulnerable mcp-remote version
+    mcp-remote@0.1.15
+INFO (17):
+  .  tests/fixtures/mcp/fs-ok/.mcp.json:2 - MCP agent detected
+    "mcpServers": {
+  .  tests/fixtures/mcp/fs-ok/.mcp.json:5 - MCP agent detected
+    "args": ["-y", "@modelcontextprotocol/server-filesystem@0.6.2", "/home/user/project"]
+  .  tests/fixtures/mcp/shell-no-approval/.mcp.json:2 - MCP agent detected
+    "mcpServers": {
+  .  tests/fixtures/mcp/uvx-unpinned/mcp.json:2 - MCP agent detected
+    "mcpServers": {
+  .  tests/fixtures/mcp/mcp-remote-floor/.mcp.json:2 - MCP agent detected
+    "mcpServers": {
+  .  tests/fixtures/mcp/unpinned/.mcp.json:2 - MCP agent detected
+    "mcpServers": {
+  .  tests/fixtures/mcp/uvx-pinned/mcp.json:2 - MCP agent detected
+    "mcpServers": {
+  .  tests/fixtures/mcp/fs-root/mcp.json:2 - MCP agent detected
+    "mcpServers": {
+  .  tests/fixtures/mcp/fs-root/mcp.json:5 - MCP agent detected
+    "args": ["-y", "@modelcontextprotocol/server-filesystem@0.6.2", "/"]
+  .  tests/fixtures/mcp/pinned/.mcp.json:2 - MCP agent detected
+    "mcpServers": {
+  .  tests/fixtures/mcp/mcp-remote-low/.mcp.json:2 - MCP agent detected
+    "mcpServers": {
+  .  tests/fixtures/mcp/secret-env/.cursor/mcp.json:2 - MCP agent detected
+    "mcpServers": {
+  .  tests/fixtures/mcp/fs-home/.mcp.json:2 - MCP agent detected
+    "mcpServers": {
+  .  tests/fixtures/mcp/fs-home/.mcp.json:5 - MCP agent detected
+    "args": ["-y", "@modelcontextprotocol/server-filesystem@0.6.2", "~"]
+  .  tests/fixtures/mcp/shell-approved/.mcp.json:2 - MCP agent detected
+    "mcpServers": {
+  .  tests/fixtures/mcp/mcp-remote-safe/.mcp.json:2 - MCP agent detected
+    "mcpServers": {
+  .  tests/fixtures/mcp/mcp-remote-vuln/.mcp.json:2 - MCP agent detected
+    "mcpServers": {
+
+--- Summary ---
+  0 critical, 8 high, 0 medium, 0 low, 17 info
+```
+
 JSON output includes `inventory` (agent, MCP server or tool, data store, credential) and `inventory_mermaid`. `--format mermaid` prints only the diagram. `--format cyclonedx` prints a CycloneDX 1.6 JSON document of that inventory. Credential values are omitted. SARIF output names the tool driver `tracelamp` and sets `informationUri` to `https://tracelamp.dev`.
 
 `--baseline` prints only findings whose fingerprint is not already in the file and exits 1 when any remain, so CI fails on new findings. `--write-baseline` records the current findings and does not fail the run. A fingerprint is the SHA-256 of the rule id, the path relative to the scan root, and the snippet with whitespace collapsed. Line numbers are not part of it.
