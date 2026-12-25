@@ -1,6 +1,6 @@
 [package]
 name = "tracelamp"
-version = "0.1.0"
+version = "0.2.0"
 edition = "2021"
 description = "TraceLamp scans repositories for security risks, API efficiency, and agent-data interactions"
 license = "Apache-2.0"

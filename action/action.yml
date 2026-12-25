@@ -3,9 +3,9 @@ description: Scan a repository with TraceLamp and optionally upload SARIF to Git
 
 inputs:
   version:
-    description: Release to download, as 0.1.0 or v0.1.0. The action fetches that tag's archive and SHA256SUMS.
+    description: Release to download, as 0.2.0 or v0.2.0. The action fetches that tag's archive and SHA256SUMS.
     required: false
-    default: "0.1.0"
+    default: "0.2.0"
   path:
     description: Directory to scan. Relative paths are resolved from the workspace.
     required: false

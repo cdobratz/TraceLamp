@@ -33,7 +33,7 @@ jobs:
           mkdir -p dist
           python3 scripts/package_release.py \
             --target x86_64-unknown-linux-gnu \
-            --version 0.1.0 \
+            --version 0.2.0 \
             --bin-dir target/release \
             --out dist
           (cd dist && sha256sum * > SHA256SUMS)
@@ -47,7 +47,7 @@ jobs:
         id: baseline
         uses: ./action
         with:
-          version: "0.1.0"
+          version: "0.2.0"
           path: tests/fixtures/mcp/unpinned
           baseline: tests/action/unpinned-baseline.json
           fail-on: high
@@ -69,7 +69,7 @@ jobs:
         id: below
         uses: ./action
         with:
-          version: "0.1.0"
+          version: "0.2.0"
           path: tests/fixtures/mcp/unpinned
           fail-on: critical
           upload-sarif: false
@@ -91,7 +91,7 @@ jobs:
         continue-on-error: true
         uses: ./action
         with:
-          version: "0.1.0"
+          version: "0.2.0"
           path: tests/fixtures/mcp/unpinned
           fail-on: high
           upload-sarif: false

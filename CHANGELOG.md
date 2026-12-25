@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 0.2.0 - 2026-12-25
+
 ### Breaking
 
 - Rule ids now use the `tracelamp/` prefix (`tracelamp/shell-execution` and the rest). Rename any `recon:ignore` comments and any `recon/` ids in baselines or SARIF results.
@@ -18,7 +20,7 @@
 ### Changed
 
 - `tracelamp mcp serve --transport http` binds `127.0.0.1` by default. The previous default was `0.0.0.0`. The host allowlist is `localhost`, `127.0.0.1`, and `::1`.
-- The site install section links to the v0.1.0 GitHub release.
+- The site install section links to the v0.2.0 GitHub release.
 
 ## 0.1.0
 
