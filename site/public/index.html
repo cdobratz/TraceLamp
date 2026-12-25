@@ -69,7 +69,7 @@
       <section id="install">
         <p class="kicker">02 Install</p>
         <h2>Download or build</h2>
-        <p>v0.2.0 binaries are on the <a href="https://github.com/cdobratz/TraceLamp/releases/tag/v0.2.0">GitHub release</a>. Download the archive for your machine. <code>SHA256SUMS</code> on that page is the hash list.</p>
+        <p>v0.2.0 binaries are on the <a href="https://github.com/cdobratz/TraceLamp/releases/tag/v0.2.0">GitHub release</a>. Download the archive for your machine and <code>SHA256SUMS</code> from that page.</p>
         <ul>
           <li>Linux x86_64: <code>tracelamp-0.2.0-x86_64-unknown-linux-gnu.tar.gz</code></li>
           <li>Linux aarch64: <code>tracelamp-0.2.0-aarch64-unknown-linux-gnu.tar.gz</code></li>
@@ -78,6 +78,38 @@
           <li>Windows x86_64: <code>tracelamp-0.2.0-x86_64-pc-windows-msvc.zip</code></li>
         </ul>
         <p>Each archive contains <code>tracelamp</code>, plus <code>LICENSE</code>, <code>NOTICE</code>, and <code>README.md</code>. On Windows the program is <code>tracelamp.exe</code>.</p>
+        <p>On Linux, verify the archive against <code>SHA256SUMS</code>, extract it, and put <code>tracelamp</code> on <code>PATH</code>. On aarch64, set <code>archive</code> to <code>tracelamp-0.2.0-aarch64-unknown-linux-gnu.tar.gz</code>.</p>
+        <pre><code>archive=tracelamp-0.2.0-x86_64-unknown-linux-gnu.tar.gz
+grep -E "  ${archive}$" SHA256SUMS | sha256sum --check --strict
+tar -xzf "$archive"
+mkdir -p "$HOME/.local/bin"
+cp tracelamp "$HOME/.local/bin/tracelamp"
+chmod 755 "$HOME/.local/bin/tracelamp"
+export PATH="$HOME/.local/bin:$PATH"</code></pre>
+        <p>On macOS, use <code>shasum</code>. On Intel, set <code>archive</code> to <code>tracelamp-0.2.0-x86_64-apple-darwin.tar.gz</code>.</p>
+        <pre><code>archive=tracelamp-0.2.0-aarch64-apple-darwin.tar.gz
+grep -E "  ${archive}$" SHA256SUMS | shasum -a 256 --check
+tar -xzf "$archive"
+mkdir -p "$HOME/.local/bin"
+cp tracelamp "$HOME/.local/bin/tracelamp"
+chmod 755 "$HOME/.local/bin/tracelamp"
+export PATH="$HOME/.local/bin:$PATH"</code></pre>
+        <p>On Windows, verify with <code>Get-FileHash</code>, extract the zip, and put <code>tracelamp.exe</code> on <code>PATH</code>:</p>
+        <pre><code>$archive = "tracelamp-0.2.0-x86_64-pc-windows-msvc.zip"
+$line = Get-Content -LiteralPath SHA256SUMS | Where-Object { $_ -match ("  " + [regex]::Escape($archive) + "$") }
+$expected = ($line -split "\s+")[0].ToLower()
+$actual = (Get-FileHash -Algorithm SHA256 -LiteralPath $archive).Hash.ToLower()
+if ($actual -ne $expected) { throw "SHA256SUMS mismatch for $archive" }
+Expand-Archive -LiteralPath $archive -DestinationPath .\tracelamp-0.2.0
+$binDir = Join-Path $env:LOCALAPPDATA "TraceLamp"
+New-Item -ItemType Directory -Force -Path $binDir | Out-Null
+Copy-Item .\tracelamp-0.2.0\tracelamp.exe $binDir
+$userPath = [Environment]::GetEnvironmentVariable("Path", "User")
+if ($userPath -notlike "*$binDir*") {
+  [Environment]::SetEnvironmentVariable("Path", "$binDir;$userPath", "User")
+}
+$env:Path = "$binDir;$env:Path"</code></pre>
+        <p>Add <code>$HOME/.local/bin</code> to the shell profile so later sessions keep <code>tracelamp</code> on <code>PATH</code>.</p>
         <p>The crate is not on crates.io. The same tag can be built from source:</p>
         <pre><code>git clone https://github.com/cdobratz/TraceLamp.git
 cd TraceLamp

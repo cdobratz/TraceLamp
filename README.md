@@ -9,7 +9,60 @@ TraceLamp does not start MCP servers to read their tool lists. Config files are 
 
 ## Install
 
-v0.2.0 archives are on the [GitHub release](https://github.com/cdobratz/TraceLamp/releases/tag/v0.2.0). Download the archive for your machine and check it against `SHA256SUMS` on that page. The crate is not on crates.io.
+v0.2.0 archives are on the [GitHub release](https://github.com/cdobratz/TraceLamp/releases/tag/v0.2.0). Download the archive for your machine and `SHA256SUMS` from that page. The crate is not on crates.io.
+
+- Linux x86_64: `tracelamp-0.2.0-x86_64-unknown-linux-gnu.tar.gz`
+- Linux aarch64: `tracelamp-0.2.0-aarch64-unknown-linux-gnu.tar.gz`
+- macOS Intel: `tracelamp-0.2.0-x86_64-apple-darwin.tar.gz`
+- macOS Apple Silicon: `tracelamp-0.2.0-aarch64-apple-darwin.tar.gz`
+- Windows x86_64: `tracelamp-0.2.0-x86_64-pc-windows-msvc.zip`
+
+Each archive contains `tracelamp`, plus `LICENSE`, `NOTICE`, and `README.md`. On Windows the program is `tracelamp.exe`.
+
+On Linux, verify the archive against `SHA256SUMS`, extract it, and put `tracelamp` on `PATH`. On aarch64, set `archive` to `tracelamp-0.2.0-aarch64-unknown-linux-gnu.tar.gz`.
+
+```bash
+archive=tracelamp-0.2.0-x86_64-unknown-linux-gnu.tar.gz
+grep -E "  ${archive}$" SHA256SUMS | sha256sum --check --strict
+tar -xzf "$archive"
+mkdir -p "$HOME/.local/bin"
+cp tracelamp "$HOME/.local/bin/tracelamp"
+chmod 755 "$HOME/.local/bin/tracelamp"
+export PATH="$HOME/.local/bin:$PATH"
+```
+
+On macOS, use `shasum`. On Intel, set `archive` to `tracelamp-0.2.0-x86_64-apple-darwin.tar.gz`.
+
+```bash
+archive=tracelamp-0.2.0-aarch64-apple-darwin.tar.gz
+grep -E "  ${archive}$" SHA256SUMS | shasum -a 256 --check
+tar -xzf "$archive"
+mkdir -p "$HOME/.local/bin"
+cp tracelamp "$HOME/.local/bin/tracelamp"
+chmod 755 "$HOME/.local/bin/tracelamp"
+export PATH="$HOME/.local/bin:$PATH"
+```
+
+On Windows, verify with `Get-FileHash`, extract the zip, and put `tracelamp.exe` on `PATH`:
+
+```powershell
+$archive = "tracelamp-0.2.0-x86_64-pc-windows-msvc.zip"
+$line = Get-Content -LiteralPath SHA256SUMS | Where-Object { $_ -match ("  " + [regex]::Escape($archive) + "$") }
+$expected = ($line -split "\s+")[0].ToLower()
+$actual = (Get-FileHash -Algorithm SHA256 -LiteralPath $archive).Hash.ToLower()
+if ($actual -ne $expected) { throw "SHA256SUMS mismatch for $archive" }
+Expand-Archive -LiteralPath $archive -DestinationPath .\tracelamp-0.2.0
+$binDir = Join-Path $env:LOCALAPPDATA "TraceLamp"
+New-Item -ItemType Directory -Force -Path $binDir | Out-Null
+Copy-Item .\tracelamp-0.2.0\tracelamp.exe $binDir
+$userPath = [Environment]::GetEnvironmentVariable("Path", "User")
+if ($userPath -notlike "*$binDir*") {
+  [Environment]::SetEnvironmentVariable("Path", "$binDir;$userPath", "User")
+}
+$env:Path = "$binDir;$env:Path"
+```
+
+Add `$HOME/.local/bin` to the shell profile so later sessions keep `tracelamp` on `PATH`.
 
 To build from source:
 
