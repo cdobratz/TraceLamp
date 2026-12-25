@@ -1,6 +1,6 @@
 # Release binaries
 
-Published archives are on the [GitHub Releases](https://github.com/cdobratz/TraceLamp/releases) page. The current release is [v0.1.0](https://github.com/cdobratz/TraceLamp/releases/tag/v0.1.0). To build from source:
+Published archives are on the [GitHub Releases](https://github.com/cdobratz/TraceLamp/releases) page. The current release is [v0.2.0](https://github.com/cdobratz/TraceLamp/releases/tag/v0.2.0). To build from source:
 
 ```sh
 cargo build --locked --release
@@ -13,7 +13,7 @@ This project is not published to crates.io. Do not add a crate publish step.
 ## Tag
 
 1. Set `version` in `Cargo.toml` to the release you want, and keep `Cargo.lock` in sync (`cargo update -p tracelamp` is not required for a version-only change; `cargo build --locked` must still succeed).
-2. Push a tag `vX.Y.Z` whose `X.Y.Z` equals that `version`. Example: version `0.1.0` uses tag `v0.1.0`.
+2. Push a tag `vX.Y.Z` whose `X.Y.Z` equals that `version`. Example: version `0.2.0` uses tag `v0.2.0`.
 3. `.github/workflows/release.yml` runs only on tags that match `v[0-9]+.[0-9]+.[0-9]+`. It does not run on pull requests.
 
 The package script exits if the tag version and `Cargo.toml` disagree, so a partial or mis-tagged release is not uploaded.

@@ -20,7 +20,7 @@ normalize_version() {
   local raw="$1"
   raw="${raw#v}"
   if ! printf '%s' "$raw" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$'; then
-    echo "version must look like 0.1.0 or v0.1.0 (got ${1})" >&2
+    echo "version must look like 0.2.0 or v0.2.0 (got ${1})" >&2
     return 1
   fi
   printf '%s' "$raw"
@@ -224,7 +224,7 @@ main() {
   local version_input scan_path baseline fail_on version runner os arch target ext
   local base archive_name workdir sums_path archive_path digest extract_dir bin python
   local json_file sarif_file result_file result_lines finding_count blocking_count should_fail
-  version_input="${INPUT_VERSION:-0.1.0}"
+  version_input="${INPUT_VERSION:-0.2.0}"
   scan_path="${INPUT_PATH:-.}"
   baseline="${INPUT_BASELINE:-}"
   fail_on=$(printf '%s' "${INPUT_FAIL_ON:-high}" | tr '[:upper:]' '[:lower:]')
@@ -344,7 +344,7 @@ assert_output() {
 
 make_fake_release() {
   local dest="$1"
-  local name="tracelamp-0.1.0-x86_64-unknown-linux-gnu.tar.gz"
+  local name="tracelamp-0.2.0-x86_64-unknown-linux-gnu.tar.gz"
   mkdir -p "$dest/stage"
   cat > "$dest/stage/tracelamp" <<'EOF'
 #!/bin/sh
@@ -412,7 +412,7 @@ run_fake() {
   local status=0
   set +e
   (
-    export INPUT_VERSION="v0.1.0"
+    export INPUT_VERSION="v0.2.0"
     export INPUT_PATH="."
     export INPUT_BASELINE="$baseline"
     export INPUT_FAIL_ON="$fail_on"
@@ -470,8 +470,8 @@ self_test() {
     exit 1
   fi
 
-  version=$(normalize_version "v0.1.0")
-  if [[ "$version" != "0.1.0" ]]; then
+  version=$(normalize_version "v0.2.0")
+  if [[ "$version" != "0.2.0" ]]; then
     echo "self-test: version prefix was kept" >&2
     exit 1
   fi
@@ -479,8 +479,8 @@ self_test() {
     echo "self-test: bad version was accepted" >&2
     exit 1
   fi
-  if [[ "$(release_base "0.1.0")" != "https://github.com/cdobratz/TraceLamp/releases/download/v0.1.0" ]]; then
-    echo "self-test: unexpected release URL $(release_base "0.1.0")" >&2
+  if [[ "$(release_base "0.2.0")" != "https://github.com/cdobratz/TraceLamp/releases/download/v0.2.0" ]]; then
+    echo "self-test: unexpected release URL $(release_base "0.2.0")" >&2
     exit 1
   fi
   os_arch=$(release_target "Linux" "X64")
@@ -536,7 +536,7 @@ self_test() {
   run_fake 2 "$base" "$workspace" "bad.txt" "high" "$sentinel" "$sarif" "$gh_out"
 
   rm -f "$sentinel"
-  printf 'x' >> "$base/tracelamp-0.1.0-x86_64-unknown-linux-gnu.tar.gz"
+  printf 'x' >> "$base/tracelamp-0.2.0-x86_64-unknown-linux-gnu.tar.gz"
   run_fake 1 "$base" "$workspace" "" "high" "$sentinel" "$sarif" "$gh_out"
   if [[ -e "$sentinel" ]]; then
     echo "self-test: archive ran after a checksum mismatch" >&2

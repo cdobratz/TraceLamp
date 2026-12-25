@@ -9,7 +9,7 @@ TraceLamp does not start MCP servers to read their tool lists. Config files are 
 
 ## Install
 
-v0.1.0 archives are on the [GitHub release](https://github.com/cdobratz/TraceLamp/releases/tag/v0.1.0). Download the archive for your machine and check it against `SHA256SUMS` on that page. The crate is not on crates.io.
+v0.2.0 archives are on the [GitHub release](https://github.com/cdobratz/TraceLamp/releases/tag/v0.2.0). Download the archive for your machine and check it against `SHA256SUMS` on that page. The crate is not on crates.io.
 
 To build from source:
 

@@ -28,7 +28,7 @@ REQUIRED_TEXT = (
     "OLLAMA_HOST",
     "tracelamp/shell-execution",
     "tracelamp/agent-cloud-spend",
-    "https://github.com/cdobratz/TraceLamp/releases/tag/v0.1.0",
+    "https://github.com/cdobratz/TraceLamp/releases/tag/v0.2.0",
 )
 FORBIDDEN = (
     "\u2014",

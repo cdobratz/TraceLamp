@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>TraceLamp: static no-execute scanner for AI agents and MCP</title>
-  <meta name="description" content="TraceLamp is a static, no-execute scanner for what AI agents and MCP servers can touch: tools, data stores, credentials, and cloud spend. v0.1.0 release binaries are available for Linux, macOS, and Windows.">
+  <meta name="description" content="TraceLamp is a static, no-execute scanner for what AI agents and MCP servers can touch: tools, data stores, credentials, and cloud spend. v0.2.0 release binaries are available for Linux, macOS, and Windows.">
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "SoftwareApplication",
       "name": "TraceLamp",
-      "description": "TraceLamp is a static, no-execute scanner for what AI agents and MCP servers can touch: tools, data stores, credentials, and cloud spend. v0.1.0 release binaries are available for Linux, macOS, and Windows.",
+      "description": "TraceLamp is a static, no-execute scanner for what AI agents and MCP servers can touch: tools, data stores, credentials, and cloud spend. v0.2.0 release binaries are available for Linux, macOS, and Windows.",
       "license": "Apache-2.0",
       "applicationCategory": "DeveloperApplication",
       "operatingSystem": "Linux, macOS, Windows",
@@ -36,7 +36,7 @@
     <aside class="rail">
       <a class="mark" href="/">
         <img src="/logo.svg" alt="TraceLamp" height="28">
-        <span>0.1.0 · static scanner</span>
+        <span>0.2.0 · static scanner</span>
       </a>
       <nav aria-label="Sections">
         <a href="#scanner">01 Scanner</a>
@@ -69,22 +69,22 @@
       <section id="install">
         <p class="kicker">02 Install</p>
         <h2>Download or build</h2>
-        <p>v0.1.0 binaries are on the <a href="https://github.com/cdobratz/TraceLamp/releases/tag/v0.1.0">GitHub release</a>. Download the archive for your machine. <code>SHA256SUMS</code> on that page is the hash list.</p>
+        <p>v0.2.0 binaries are on the <a href="https://github.com/cdobratz/TraceLamp/releases/tag/v0.2.0">GitHub release</a>. Download the archive for your machine. <code>SHA256SUMS</code> on that page is the hash list.</p>
         <ul>
-          <li>Linux x86_64: <code>tracelamp-0.1.0-x86_64-unknown-linux-gnu.tar.gz</code></li>
-          <li>Linux aarch64: <code>tracelamp-0.1.0-aarch64-unknown-linux-gnu.tar.gz</code></li>
-          <li>macOS Intel: <code>tracelamp-0.1.0-x86_64-apple-darwin.tar.gz</code></li>
-          <li>macOS Apple Silicon: <code>tracelamp-0.1.0-aarch64-apple-darwin.tar.gz</code></li>
-          <li>Windows x86_64: <code>tracelamp-0.1.0-x86_64-pc-windows-msvc.zip</code></li>
+          <li>Linux x86_64: <code>tracelamp-0.2.0-x86_64-unknown-linux-gnu.tar.gz</code></li>
+          <li>Linux aarch64: <code>tracelamp-0.2.0-aarch64-unknown-linux-gnu.tar.gz</code></li>
+          <li>macOS Intel: <code>tracelamp-0.2.0-x86_64-apple-darwin.tar.gz</code></li>
+          <li>macOS Apple Silicon: <code>tracelamp-0.2.0-aarch64-apple-darwin.tar.gz</code></li>
+          <li>Windows x86_64: <code>tracelamp-0.2.0-x86_64-pc-windows-msvc.zip</code></li>
         </ul>
         <p>Each archive contains <code>tracelamp</code>, plus <code>LICENSE</code>, <code>NOTICE</code>, and <code>README.md</code>. On Windows the program is <code>tracelamp.exe</code>.</p>
         <p>The crate is not on crates.io. The same tag can be built from source:</p>
         <pre><code>git clone https://github.com/cdobratz/TraceLamp.git
 cd TraceLamp
-git checkout v0.1.0
+git checkout v0.2.0
 cargo build --locked --release</code></pre>
         <p>That produces <code>target/release/tracelamp</code> (<code>tracelamp.exe</code> on Windows). HTTP uses rustls, so the build does not need OpenSSL.</p>
-        <p>The release archives are built when the git tag matches the <code>version</code> in <code>Cargo.toml</code>. v0.1.0 is that tag.</p>
+        <p>The release archives are built when the git tag matches the <code>version</code> in <code>Cargo.toml</code>. v0.2.0 is that tag.</p>
         <p class="note">Checks used in this repo: <code>cargo test --locked</code> (the static-scan tests need <code>strace</code>) and <code>cargo clippy --locked --all-targets -- -D warnings</code>.</p>
       </section>
 
@@ -221,7 +221,7 @@ tracelamp mcp connect http://127.0.0.1:3000/mcp</code></pre>
       </section>
 
       <footer class="colophon">
-        <p>TraceLamp 0.1.0. Source: <a href="https://github.com/cdobratz/TraceLamp">github.com/cdobratz/TraceLamp</a>. Licensed under the <a href="https://github.com/cdobratz/TraceLamp/blob/main/LICENSE">Apache License, Version 2.0</a>. Copyright 2026 Poietes LLC.</p>
+        <p>TraceLamp 0.2.0. Source: <a href="https://github.com/cdobratz/TraceLamp">github.com/cdobratz/TraceLamp</a>. Licensed under the <a href="https://github.com/cdobratz/TraceLamp/blob/main/LICENSE">Apache License, Version 2.0</a>. Copyright 2026 Poietes LLC.</p>
       </footer>
     </main>
   </div>

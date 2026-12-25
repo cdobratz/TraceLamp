@@ -10,7 +10,7 @@ Archives match the release workflow: Linux x86_64, Linux aarch64, macOS x86_64, 
 
 | Input | Default | Role |
 |---|---|---|
-| `version` | `0.1.0` | Release to download. `0.1.0` and `v0.1.0` both select tag `v0.1.0`. |
+| `version` | `0.2.0` | Release to download. `0.2.0` and `v0.2.0` both select tag `v0.2.0`. |
 | `path` | `.` | Directory to scan, relative to the workspace or absolute. |
 | `baseline` | empty | Baseline file from `tracelamp scan --write-baseline`. Findings already in the file are omitted. Only findings that remain can fail the job. |
 | `fail-on` | `high` | Lowest severity that fails the job: `critical`, `high`, `medium`, `low`, `info`, or `none`. `high` fails on high and critical. `none` never fails the job. |
@@ -50,7 +50,7 @@ jobs:
 
       - uses: cdobratz/TraceLamp/action@main
         with:
-          version: "0.1.0"
+          version: "0.2.0"
           path: .
           baseline: tracelamp-baseline.json
           fail-on: high
@@ -88,7 +88,7 @@ jobs:
 
       - uses: cdobratz/TraceLamp/action@main
         with:
-          version: "0.1.0"
+          version: "0.2.0"
           path: .
           baseline: tracelamp-baseline.json
           fail-on: high
