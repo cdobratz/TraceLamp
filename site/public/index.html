@@ -79,10 +79,13 @@
         </ul>
         <p>Each archive contains <code>tracelamp</code>, plus <code>LICENSE</code>, <code>NOTICE</code>, and <code>README.md</code>. On Windows the program is <code>tracelamp.exe</code>.</p>
         <p>The crate is not on crates.io. The same tag can be built from source:</p>
-        <pre><code>git clone https://github.com/cdobratz/TraceLamp.git
+        <div class="codeblock">
+          <pre><code>git clone https://github.com/cdobratz/TraceLamp.git
 cd TraceLamp
 git checkout v0.1.0
 cargo build --locked --release</code></pre>
+          <button class="copy-btn" type="button">Copy</button>
+        </div>
         <p>That produces <code>target/release/tracelamp</code> (<code>tracelamp.exe</code> on Windows). HTTP uses rustls, so the build does not need OpenSSL.</p>
         <p>The release archives are built when the git tag matches the <code>version</code> in <code>Cargo.toml</code>. v0.1.0 is that tag.</p>
         <p class="note">Checks used in this repo: <code>cargo test --locked</code> (the static-scan tests need <code>strace</code>) and <code>cargo clippy --locked --all-targets -- -D warnings</code>.</p>
@@ -92,7 +95,8 @@ cargo build --locked --release</code></pre>
         <p class="kicker">03 Use</p>
         <h2>Commands</h2>
         <p>The binary name is <code>tracelamp</code>. Global flags are <code>--config &lt;file&gt;</code> and <code>-v</code>, repeated for more log detail. <code>RUST_LOG</code> overrides that filter.</p>
-        <pre><code>tracelamp scan &lt;path&gt;
+        <div class="codeblock">
+          <pre><code>tracelamp scan &lt;path&gt;
 tracelamp scan &lt;path&gt; --format json
 tracelamp scan &lt;path&gt; --format sarif
 tracelamp scan &lt;path&gt; --format mermaid
@@ -113,6 +117,8 @@ tracelamp agent run reviewer --target &lt;path&gt;
 tracelamp agent run reviewer --target &lt;path&gt; --llm
 tracelamp config init
 tracelamp config show</code></pre>
+          <button class="copy-btn" type="button">Copy</button>
+        </div>
         <p><code>scan</code> writes the terminal by default. Formats are <code>terminal</code>, <code>json</code>, <code>sarif</code>, <code>mermaid</code>, and <code>cyclonedx</code>. <code>--only</code> and <code>--ignore</code> take comma-separated lists. <code>--ignore</code> uses gitignore syntax.</p>
         <p><code>--baseline</code> prints findings whose fingerprint is not already in the file and exits 1 when any remain. <code>--write-baseline</code> records the current findings and does not fail the run. A fingerprint is the SHA-256 of the rule id, the path relative to the scan root, and the snippet with whitespace collapsed. Line numbers are not part of it.</p>
         <p><code>analyze</code> scores the static findings. Add <code>--llm</code> to also send those findings and short snippets to a model. The default provider is local Ollama (<code>llama3.2</code> at <code>http://localhost:11434</code>, or <code>OLLAMA_HOST</code>). <code>--provider openai</code> reads <code>OPENAI_API_KEY</code>. <code>--provider anthropic</code> reads <code>ANTHROPIC_API_KEY</code>. The run stops when the estimated cost would pass <code>llm.max_cost_usd</code> (0.25 by default). Ollama is priced at zero.</p>
@@ -124,7 +130,8 @@ tracelamp config show</code></pre>
         <h2>Keep the server on your machine</h2>
         <p>TraceLamp can speak MCP. That server is part of the CLI you run locally. This website does not scan repositories, and there is no hosted TraceLamp API.</p>
         <p>Stdio is the default. A client config can point at the binary:</p>
-        <pre><code>{
+        <div class="codeblock">
+          <pre><code>{
   "mcpServers": {
     "tracelamp": {
       "command": "tracelamp",
@@ -132,6 +139,8 @@ tracelamp config show</code></pre>
     }
   }
 }</code></pre>
+          <button class="copy-btn" type="button">Copy</button>
+        </div>
         <p>The server name is <code>tracelamp</code>. Log lines go to stderr so they stay off the protocol stream. Tools:</p>
         <ul>
           <li><code>scan_repo</code> reads a repository path on that machine.</li>
@@ -140,9 +149,12 @@ tracelamp config show</code></pre>
           <li><code>agent_inventory</code> returns the agent, MCP server, tool, data store, and credential inventory.</li>
         </ul>
         <p>HTTP is optional and still local:</p>
-        <pre><code>tracelamp mcp serve --transport http --port 3000
+        <div class="codeblock">
+          <pre><code>tracelamp mcp serve --transport http --port 3000
 tracelamp mcp connect "tracelamp mcp serve"
 tracelamp mcp connect http://127.0.0.1:3000/mcp</code></pre>
+          <button class="copy-btn" type="button">Copy</button>
+        </div>
         <p>The HTTP process listens on <code>127.0.0.1:&lt;port&gt;</code> and serves <code>/mcp</code>. The accepted hosts are <code>localhost</code>, <code>127.0.0.1</code>, and <code>::1</code>. There is no login and no tenant boundary. <code>scan_repo</code> reads whatever path the caller passes on that machine. Other local processes can still open the port.</p>
         <p><code>tracelamp scan</code> does not start the MCP server. <code>tracelamp mcp connect</code> either spawns a stdio command or opens an <code>http://</code> or <code>https://</code> endpoint.</p>
       </section>
@@ -225,5 +237,6 @@ tracelamp mcp connect http://127.0.0.1:3000/mcp</code></pre>
       </footer>
     </main>
   </div>
+  <script src="/copy.js" defer></script>
 </body>
 </html>

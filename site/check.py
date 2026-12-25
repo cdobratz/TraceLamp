@@ -14,6 +14,8 @@ PUBLIC = ROOT / "public"
 INDEX = PUBLIC / "index.html"
 NOT_FOUND = PUBLIC / "404.html"
 CSS = PUBLIC / "styles.css"
+COPY_JS = PUBLIC / "copy.js"
+HEADERS = PUBLIC / "_headers"
 WRANGLER = ROOT / "wrangler.jsonc"
 
 REQUIRED_IDS = ("scanner", "install", "use", "mcp", "sarif", "limits", "docs")
@@ -95,8 +97,10 @@ def main() -> None:
     index = check_html(INDEX)
     missing = check_html(NOT_FOUND)
     css = CSS.read_text(encoding="utf-8")
+    copy_js = COPY_JS.read_text(encoding="utf-8")
+    headers = HEADERS.read_text(encoding="utf-8")
     wrangler_text = WRANGLER.read_text(encoding="utf-8")
-    combined = "\n".join((index, missing, css, wrangler_text))
+    combined = "\n".join((index, missing, css, copy_js, headers, wrangler_text))
     lowered = combined.lower()
     for needle in FORBIDDEN:
         found = needle in combined or (needle.isascii() and needle.lower() in lowered)
@@ -112,6 +116,20 @@ def main() -> None:
         fail(f"index does not mention crate version {version}")
     if 'href="/styles.css"' not in index or 'href="/styles.css"' not in missing:
         fail("pages must link /styles.css so the 404 page works at any path")
+    if 'src="/copy.js"' not in index:
+        fail("index must load /copy.js")
+    for raw in re.finditer(r"<script([^>]*)>", index + missing, re.I):
+        attrs = raw.group(1)
+        if re.search(r"\bsrc\s*=", attrs):
+            continue
+        if 'type="application/ld+json"' not in attrs:
+            fail("pages must not use inline script tags")
+    if re.search(r"\son[a-z]+\s*=", index + missing, re.I):
+        fail("pages must not use inline event handlers")
+    if "script-src 'self'" not in headers:
+        fail("CSP must set script-src 'self'")
+    if "unsafe-inline" in headers or "unsafe-eval" in headers:
+        fail("CSP must not allow unsafe-inline or unsafe-eval")
     config = json.loads(strip_jsonc(wrangler_text))
     if "main" in config:
         fail("wrangler config must not set a Worker script")

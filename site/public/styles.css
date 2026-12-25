@@ -222,6 +222,43 @@ ul, ol { max-width: 70ch; padding-left: 1.15rem; }
 
 li + li { margin-top: 0.35rem; }
 
+.codeblock {
+  position: relative;
+  max-width: min(46rem, 100%);
+}
+
+.codeblock pre {
+  max-width: 100%;
+  padding-right: 4.6rem;
+}
+
+.copy-btn {
+  position: absolute;
+  top: 0.45rem;
+  right: 0.45rem;
+  margin: 0;
+  padding: 0.22rem 0.5rem;
+  border: 1px solid var(--line);
+  background: var(--bg-rail);
+  color: var(--muted);
+  font-family: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Menlo, Consolas, monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  line-height: 1.3;
+  cursor: pointer;
+}
+
+.copy-btn:hover,
+.copy-btn:focus-visible {
+  color: var(--ink);
+  border-color: var(--link-line);
+}
+
+.copy-btn[data-copied="true"] {
+  color: var(--ink);
+  border-color: var(--accent);
+}
+
 pre {
   max-width: min(46rem, 100%);
   background: var(--code);
