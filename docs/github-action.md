@@ -48,7 +48,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - uses: cdobratz/TraceLamp/action@main
+      - uses: cdobratz/TraceLamp/action@v0.2.0
         with:
           version: "0.2.0"
           path: .
@@ -65,7 +65,7 @@ tracelamp scan . --write-baseline tracelamp-baseline.json
 
 Commit `tracelamp-baseline.json`. Later runs omit those fingerprints. A new finding at `high` or `critical` fails the job after the SARIF upload. Lower severities are still written into the SARIF file and uploaded, and they do not fail the job.
 
-Pin `@main` to a commit or tag once the ref you want is on the default branch. This file lives in the TraceLamp repo, so a workflow in this repo can call `./action` instead of `cdobratz/TraceLamp/action@main`.
+Examples pin the action to `v0.2.0`. This file lives in the TraceLamp repo, so a workflow in this repo can call `./action` instead of `cdobratz/TraceLamp/action@v0.2.0`.
 
 ## Scan without uploading
 
@@ -86,7 +86,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - uses: cdobratz/TraceLamp/action@main
+      - uses: cdobratz/TraceLamp/action@v0.2.0
         with:
           version: "0.2.0"
           path: .
