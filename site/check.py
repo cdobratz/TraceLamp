@@ -16,7 +16,7 @@ NOT_FOUND = PUBLIC / "404.html"
 CSS = PUBLIC / "styles.css"
 WRANGLER = ROOT / "wrangler.jsonc"
 
-REQUIRED_IDS = ("scanner", "install", "use", "mcp", "sarif", "limits", "docs")
+REQUIRED_IDS = ("scanner", "install", "use", "ci", "mcp", "sarif", "limits", "docs")
 REQUIRED_TEXT = (
     "tracelamp scan",
     "tracelamp mcp serve",
@@ -29,6 +29,8 @@ REQUIRED_TEXT = (
     "tracelamp/shell-execution",
     "tracelamp/agent-cloud-spend",
     "https://github.com/cdobratz/TraceLamp/releases/tag/v0.2.0",
+    "https://github.com/cdobratz/TraceLamp/blob/main/docs/github-action.md",
+    "cdobratz/TraceLamp/action@v0.2.0",
 )
 FORBIDDEN = (
     "\u2014",

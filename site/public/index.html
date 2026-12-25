@@ -42,10 +42,11 @@
         <a href="#scanner">01 Scanner</a>
         <a href="#install">02 Install</a>
         <a href="#use">03 Use</a>
-        <a href="#mcp">04 Local MCP</a>
-        <a href="#sarif">05 Reports</a>
-        <a href="#limits">06 Limits</a>
-        <a href="#docs">07 Docs</a>
+        <a href="#ci">04 CI</a>
+        <a href="#mcp">05 Local MCP</a>
+        <a href="#sarif">06 Reports</a>
+        <a href="#limits">07 Limits</a>
+        <a href="#docs">08 Docs</a>
       </nav>
       <p class="rail-foot">Apache-2.0<br>Poietes LLC</p>
     </aside>
@@ -119,8 +120,20 @@ tracelamp config show</code></pre>
         <p>A skill is a TOML file of regex search patterns. An agent runs the static scan, then its skills, then the rule scores. <code>--llm</code> or <code>use_llm = true</code> in the agent file is what turns the model on.</p>
       </section>
 
+      <section id="ci">
+        <p class="kicker">04 CI</p>
+        <h2>GitHub Action</h2>
+        <p>The composite action downloads a release archive, checks it against <code>SHA256SUMS</code>, and runs <code>tracelamp scan</code>. The scan reads files and does not spawn project commands.</p>
+        <pre><code>- uses: cdobratz/TraceLamp/action@v0.2.0
+  with:
+    path: .
+    fail-on: high
+    upload-sarif: false</code></pre>
+        <p>Pin the action to <code>v0.2.0</code>. Inputs, permissions, baselines, and SARIF upload are in <a href="https://github.com/cdobratz/TraceLamp/blob/main/docs/github-action.md">docs/github-action.md</a>.</p>
+      </section>
+
       <section id="mcp">
-        <p class="kicker">04 Local MCP</p>
+        <p class="kicker">05 Local MCP</p>
         <h2>Keep the server on your machine</h2>
         <p>TraceLamp can speak MCP. That server is part of the CLI you run locally. This website does not scan repositories, and there is no hosted TraceLamp API.</p>
         <p>Stdio is the default. A client config can point at the binary:</p>
@@ -148,7 +161,7 @@ tracelamp mcp connect http://127.0.0.1:3000/mcp</code></pre>
       </section>
 
       <section id="sarif">
-        <p class="kicker">05 Reports</p>
+        <p class="kicker">06 Reports</p>
         <h2>JSON, SARIF, Mermaid, CycloneDX</h2>
         <p>JSON includes <code>inventory</code> (agent, MCP server or tool, data store, credential) and <code>inventory_mermaid</code>. <code>--format mermaid</code> prints only the diagram. <code>--format cyclonedx</code> prints a CycloneDX 1.6 document of that inventory. Credential values are omitted. The export does not fetch a schema and does not contact a registry.</p>
         <p>SARIF output is 2.1.0. The tool driver name is <code>tracelamp</code>. <code>informationUri</code> is <code>https://tracelamp.dev</code>. Each built-in rule is listed under <code>tool.driver.rules</code> with help text and its OWASP Agentic ASI tags. Result <code>ruleId</code> values use the <code>tracelamp/</code> prefix.</p>
@@ -156,7 +169,7 @@ tracelamp mcp connect http://127.0.0.1:3000/mcp</code></pre>
       </section>
 
       <section id="limits">
-        <p class="kicker">06 Limits</p>
+        <p class="kicker">07 Limits</p>
         <h2>What it will not do</h2>
         <ul>
           <li><code>scan</code>, <code>report</code>, and <code>analyze</code> without <code>--llm</code> only read files. They do not spawn <code>npx</code>, <code>uvx</code>, a shell, or any other process, and they do not connect to MCP URLs, package registries, or LLM APIs.</li>
@@ -168,7 +181,7 @@ tracelamp mcp connect http://127.0.0.1:3000/mcp</code></pre>
       </section>
 
       <section id="docs">
-        <p class="kicker">07 Docs</p>
+        <p class="kicker">08 Docs</p>
         <h2>Rules and config</h2>
         <p>Rule ids use the <code>tracelamp/</code> prefix. They are the strings stored in baselines, SARIF, and inline suppressions.</p>
         <table>
